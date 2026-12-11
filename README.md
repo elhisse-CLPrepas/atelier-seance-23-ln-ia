@@ -59,3 +59,9 @@ Le script se lance également sans installer les dépendances Vite. La rubrique 
 | `reference/` | Copies des sources S23. |
 
 Après une modification des diapositives JSON, reportez le même contenu dans le PowerPoint et régénérez le PDF. Si le scénario change, rejouez la démonstration et actualisez le journal utilisé dans le site. Lisez [PROMPT-REPRISE-VSCODE-CODEX.md](PROMPT-REPRISE-VSCODE-CODEX.md) et [RAPPORT-VERIFICATION-S23.md](RAPPORT-VERIFICATION-S23.md).
+
+## Publication GitHub Pages
+
+Le site est publié par `.github/workflows/pages.yml` depuis `main`. GitHub Pages doit utiliser la source **GitHub Actions**. Chaque push lance `npm ci`, `npm run build` et `npm run check`, puis publie uniquement `dist/`. La base relative Vite `./` préserve le sous-chemin du dépôt et la version hors ligne. Le fichier en ligne `deploiement.json` indique le commit effectivement publié.
+
+Site : https://elhisse-clprepas.github.io/atelier-seance-23-ln-ia/
