@@ -1,0 +1,17 @@
+flowchart TD
+  A["Idée claire"] --> B["Cadrage et issue"]
+  B --> C["Branche"]
+  C --> D["Produire et tester"]
+  D --> E{"Tests et index conformes ?"}
+  E -- "À reprendre" --> D
+  E -- "Oui" --> F["Commit local"]
+  F --> L["Contrôle et preuve locale"]
+  L --> G{"Partage autorisé ?"}
+  G -- "À différer" --> S["Conserver la preuve"]
+  G -- "Oui" --> H["Push puis Pull Request"]
+  H --> I{"Revue approuvée ?"}
+  I -- "Corrections" --> D
+  I -- "Oui" --> J["Fusion"]
+  J --> K["Documentation et release éventuelle"]
+  K --> R["Retour d’usage"]
+  R --> A

@@ -1,0 +1,2415 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le guide des workflows · Lecture numérique LN-IA</title><link rel="stylesheet" href="lecture.css"></head>
+<body><a class="skip" href="#lecture">Aller à la lecture</a>
+<header class="entete"><a href="../../index.html#accueil" class="retour">← Atelier S23</a><span>LA BIBLIOTHÈQUE · LN-IA</span><a href="guide-git-github-pages-module06-reference.pdf">Guide de référence PDF ↗</a></header>
+<section class="couverture"><div><p class="surtitre">MODULE 06 / COMPRENDRE & APPROFONDIR</p><h1>Le guide des<br><em>workflows pratiques.</em></h1><p class="intro">Du besoin à la preuve, comprendre le chemin d’un projet avec Git et GitHub.</p><p class="signature">Prof. Abderrahman EL HISSE · LAB-NUMÉRIQUE-IA</p><a class="bouton" href="#chapitre-1">Entrer dans le guide ↓</a></div><div class="motif" aria-hidden="true"><span>01 / COMPRENDRE</span><strong>Idée<br>Action<br>Contrôle<br>Preuve.</strong><span>S21 → S22 → S23 → S24</span></div></section>
+<div class="cadre-statut"><strong>Édition de lecture · 30 chapitres · V1 à valider</strong><p>Texte du guide pratique fourni, conservé intégralement. En S23, les actions distantes sont étudiées ; leur exécution exige un mandat distinct. La validation pédagogique revient au pilote.</p></div>
+<div class="bibliotheque"><aside><details open id="sommaire"><summary>Explorer le guide</summary><label for="recherche">Rechercher un chapitre ou un mot</label><input id="recherche" type="search" placeholder="Ex. index, preuve, branche…"><p id="resultats" role="status"></p><nav aria-label="Chapitres du guide"><a href="#chapitre-1">1. Page de titre</a><a href="#chapitre-2">2. Avant-propos</a><a href="#chapitre-3">3. Comment utiliser ce guide</a><a href="#chapitre-4">4. Position de la séance 23 dans le Module 06</a><a href="#chapitre-5">5. Ce que les séances 21 et 22 ont construit</a><a href="#chapitre-6">6. Pourquoi un workflow devient nécessaire</a><a href="#chapitre-7">7. Modèle mental : du local au distant</a><a href="#chapitre-8">8. Git : rôle, espaces et objets</a><a href="#chapitre-9">9. GitHub : rôle, collaboration et droits</a><a href="#chapitre-10">10. Le cycle fondamental du développement moderne</a><a href="#chapitre-11">11. Étape 1 — Idée claire</a><a href="#chapitre-12">12. Étape 2 — Cadrage et issue</a><a href="#chapitre-13">13. Étape 3 — Branche</a><a href="#chapitre-14">14. Étape 4 — Produire et tester</a><a href="#chapitre-15">15. Étape 5 — Commit</a><a href="#chapitre-16">16. Étape 6 — Push et Pull Request</a><a href="#chapitre-17">17. Étape 7 — Review et merge</a><a href="#chapitre-18">18. Étape 8 — Release et documentation</a><a href="#chapitre-19">19. Git, GitHub et GitHub Pages : ne plus les confondre</a><a href="#chapitre-20">20. Rôles de VS Code, Codex, Git, GitHub et de l’humain</a><a href="#chapitre-21">21. Sécurité, permissions et contrôle</a><a href="#chapitre-22">22. Cas fil rouge du Module 06</a><a href="#chapitre-23">23. Activités de compréhension</a><a href="#chapitre-24">24. Préparer la séance 24</a><a href="#chapitre-25">25. Mémento d’une page</a><a href="#chapitre-26">26. Glossaire</a><a href="#chapitre-27">27. Autoévaluation</a><a href="#chapitre-28">28. Questions de compréhension</a><a href="#chapitre-29">29. Corrigé formateur</a><a href="#chapitre-30">30. Sources et statut documentaire</a></nav><p><a href="GUIDE-WORKFLOWS-PRATIQUE-MODULE-06-SEANCE-23-V1-A-VALIDER.md" download>Texte source Markdown ↓</a></p></details></aside>
+<main id="lecture"><div class="outils"><span id="position" role="status">Chapitre 1 sur 30</span><div><button id="taille" aria-pressed="false">Texte A+</button><button id="ambiance" aria-pressed="false">Lecture de nuit</button><button id="imprimer">Imprimer</button></div></div><progress id="avance" max="30" value="1" aria-label="Progression dans les chapitres"></progress>
+<article id="chapitre-1" tabindex="-1" data-index="0"><p class="surtitre">LE GUIDE / 01</p><h2>1. Page de titre</h2><div class="texte"><h2>Guide des workflows pratiques</h2>
+<h2>Comprendre le cycle fondamental avec Git et GitHub</h2>
+<p><strong>Challenge 100 Jours — LAB-NUMÉRIQUE-IA</strong><br><strong>Module :</strong> 06<br><strong>Séance :</strong> 23 — Comprendre et approfondir<br><strong>Finalité :</strong> préparer l’atelier pratique de la séance 24<br><strong>Version :</strong> V1<br><strong>Statut :</strong> À VALIDER<br><strong>Pilotage pédagogique :</strong> Prof. Abderrahman EL HISSE<br><strong>Date de production :</strong> 15 août 2026</p>
+<blockquote>
+<p>Produire ne suffit pas. Le workflow permet de comprendre qui agit, sur quoi, à quel moment, avec quel contrôle et avec quelle preuve.</p>
+</blockquote>
+<hr>
+<h2>Table des matières</h2>
+<ol>
+<li>Page de titre</li>
+<li>Avant-propos</li>
+<li>Comment utiliser ce guide</li>
+<li>Position de la séance 23 dans le Module 06</li>
+<li>Ce que les séances 21 et 22 ont construit</li>
+<li>Pourquoi un workflow devient nécessaire</li>
+<li>Modèle mental : du local au distant</li>
+<li>Git : rôle, espaces et objets</li>
+<li>GitHub : rôle, collaboration et droits</li>
+<li>Le cycle fondamental du développement moderne</li>
+<li>Étape 1 — Idée claire</li>
+<li>Étape 2 — Cadrage et issue</li>
+<li>Étape 3 — Branche</li>
+<li>Étape 4 — Produire et tester</li>
+<li>Étape 5 — Commit</li>
+<li>Étape 6 — Push et Pull Request</li>
+<li>Étape 7 — Review et merge</li>
+<li>Étape 8 — Release et documentation</li>
+<li>Git, GitHub et GitHub Pages : ne plus les confondre</li>
+<li>Rôles de VS Code, Codex, Git, GitHub et de l’humain</li>
+<li>Sécurité, permissions et contrôle</li>
+<li>Cas fil rouge du Module 06</li>
+<li>Activités de compréhension</li>
+<li>Préparer la séance 24</li>
+<li>Mémento d’une page</li>
+<li>Glossaire</li>
+<li>Autoévaluation</li>
+<li>Questions de compréhension</li>
+<li>Corrigé formateur</li>
+<li>Sources et statut documentaire</li>
+</ol>
+<hr>
+</div><footer class="pagination"><span>Début du guide</span><a href="#chapitre-2">Chapitre suivant →</a></footer></article><article id="chapitre-2" tabindex="-1" data-index="1"><p class="surtitre">LE GUIDE / 02</p><h2>2. Avant-propos</h2><div class="texte"><h2>Objectif</h2>
+<p>Comprendre pourquoi un projet numérique a besoin d’un workflow dès que plusieurs actions, versions, décisions ou personnes doivent rester cohérentes.</p>
+<h2>Explication</h2>
+<p>Un workflow est une méthode organisée. Il relie un besoin à une production, une production à des contrôles, puis des contrôles à une décision et à une preuve. Il ne se réduit ni à Git, ni à GitHub, ni à une liste de commandes.</p>
+<p>La séance 23 est consacrée à la compréhension. Les commandes peuvent être lues, commentées et interprétées. Leur exécution complète n’est pas l’objectif. La pratique guidée de bout en bout appartient à la séance 24.</p>
+<h2>Cas fil rouge</h2>
+<p>Le guide suit un seul cas : la copie pédagogique fonctionnelle de la PWA du Module 05. Le besoin étudié est volontairement court : clarifier une section du <code>README.md</code> sans modifier le code de l’application.</p>
+<h2>Schéma simple</h2>
+<pre><code class="language-text">BESOIN → ACTION CADRÉE → PRODUCTION → CONTRÔLE → HISTORIQUE → DÉCISION → PREUVE
+</code></pre>
+<h2>Confusion fréquente</h2>
+<p>« Connaître Git » ne signifie pas savoir réciter des commandes. La compétence consiste à comprendre l’état du projet, la portée d’une action et la preuve produite.</p>
+<h2>Contrôle humain</h2>
+<p>Le pilote décide du périmètre pédagogique, des droits, des actions distantes et du statut final.</p>
+<h2>Question de compréhension</h2>
+<p>Que manque-t-il à une production correcte si personne ne peut expliquer comment elle a été obtenue ?</p>
+<h2>Transition</h2>
+<p>Commençons par apprendre à utiliser ce guide sans transformer la séance en manipulation distante.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-1">← Chapitre précédent</a><a href="#chapitre-3">Chapitre suivant →</a></footer></article><article id="chapitre-3" tabindex="-1" data-index="2"><p class="surtitre">LE GUIDE / 03</p><h2>3. Comment utiliser ce guide</h2><div class="texte"><h2>Objectif</h2>
+<p>Avancer par compréhension, reformulation et préparation.</p>
+<h2>Méthode en trois passages</h2>
+<h3>Passage 1 — Voir l’ensemble</h3>
+<p>Lire les chapitres 4 à 10. Repérer la continuité des séances, les espaces Git et le cycle en huit étapes.</p>
+<h3>Passage 2 — Comprendre chaque étape</h3>
+<p>Étudier les chapitres 11 à 18. Pour chaque étape, identifier :</p>
+<ul>
+<li>l’entrée ;</li>
+<li>l’action ;</li>
+<li>la sortie ;</li>
+<li>le contrôle ;</li>
+<li>la preuve ;</li>
+<li>la décision humaine.</li>
+</ul>
+<h3>Passage 3 — Préparer sans exécuter</h3>
+<p>Réaliser les activités du chapitre 23, choisir un scénario court et remplir la fiche de préparation de la séance 24.</p>
+<h2>Repères de statut</h2>
+<pre><code class="language-text">DÉJÀ RÉALISÉE
+Action appuyée par une preuve existante.
+
+À COMPRENDRE
+Notion étudiée pendant la séance 23.
+
+À PRÉPARER
+Décision ou information nécessaire à la séance 24.
+
+RÉSERVÉE À LA SÉANCE 24
+Action pratique, notamment distante, soumise à autorisation.
+</code></pre>
+<h2>Confusion fréquente</h2>
+<p>Cocher une étape du guide ne prouve pas qu’elle a été exécutée. Une preuve doit décrire un résultat réellement observé.</p>
+<h2>Contrôle humain</h2>
+<p>Le formateur peut demander au candidat d’expliquer le cycle en trois minutes avant d’accepter son scénario de séance 24.</p>
+<h2>Question de compréhension</h2>
+<p>Quelle différence faites-vous entre lire une commande, la préparer et l’exécuter ?</p>
+<h2>Transition</h2>
+<p>Le rôle précis de la séance 23 apparaît lorsqu’on la replace entre l’organisation et la pratique.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-2">← Chapitre précédent</a><a href="#chapitre-4">Chapitre suivant →</a></footer></article><article id="chapitre-4" tabindex="-1" data-index="3"><p class="surtitre">LE GUIDE / 04</p><h2>4. Position de la séance 23 dans le Module 06</h2><div class="texte"><h2>Objectif</h2>
+<p>Comprendre la progression des quatre séances.</p>
+<h2>Continuité en texte simple</h2>
+<pre><code class="language-text">S21 ORGANISER
+    ↓
+S22 AGIR EN LOCAL
+    ↓
+S23 COMPRENDRE LE WORKFLOW
+    ↓
+S24 APPLIQUER ET PROUVER
+</code></pre>
+<h2>Continuité en Mermaid</h2>
+<pre><code class="language-mermaid">flowchart LR
+    S21[&quot;S21 — Organiser&quot;] --&gt; S22[&quot;S22 — Agir en local&quot;]
+    S22 --&gt; S23[&quot;S23 — Comprendre le workflow&quot;]
+    S23 --&gt; S24[&quot;S24 — Appliquer et prouver&quot;]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Question directrice</th>
+<th>Résultat essentiel</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>21 — Organiser avant de produire</td>
+<td>Où sommes-nous et que voulons-nous produire ?</td>
+<td>Arborescence, nommage, périmètre et rôles</td>
+<td>Pas de déplacement massif sans validation</td>
+</tr>
+<tr>
+<td>22 — Agir localement avec méthode</td>
+<td>Comment modifier sans perdre le contrôle ?</td>
+<td>Action limitée, test, diff, commit local et preuve</td>
+<td>Aucun remote ni push obligatoire</td>
+</tr>
+<tr>
+<td>23 — Comprendre Git et GitHub</td>
+<td>Comment une production locale devient-elle versionnée, contrôlée et partageable ?</td>
+<td>Modèle mental, cycle, rôles, risques et scénario S24</td>
+<td>Pas d’exécution distante</td>
+</tr>
+<tr>
+<td>24 — Appliquer et prouver</td>
+<td>Pouvons-nous exécuter et prouver chaque étape ?</td>
+<td>Workflow court réellement appliqué</td>
+<td>Toute action distante exige une autorisation</td>
+</tr>
+</tbody></table>
+<h2>Confusion fréquente</h2>
+<p>La séance 23 ne remplace pas la séance 22. Elle prend appui sur l’action locale déjà comprise pour expliquer la collaboration et le partage.</p>
+<h2>Contrôle humain</h2>
+<p>Le formateur vérifie que le candidat ne présente pas une action prévue comme une action réalisée.</p>
+<h2>Question de compréhension</h2>
+<p>Pourquoi est-il utile de comprendre le workflow complet avant d’exécuter un <code>push</code> ?</p>
+<h2>Transition</h2>
+<p>Pour construire ce modèle, il faut identifier les acquis des séances précédentes.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-3">← Chapitre précédent</a><a href="#chapitre-5">Chapitre suivant →</a></footer></article><article id="chapitre-5" tabindex="-1" data-index="4"><p class="surtitre">LE GUIDE / 05</p><h2>5. Ce que les séances 21 et 22 ont construit</h2><div class="texte"><h2>Objectif</h2>
+<p>Relier organisation, action locale et futur workflow collaboratif.</p>
+<h2>Séance 21 — La structure</h2>
+<p>La séance 21 a appris à :</p>
+<ul>
+<li>identifier la racine du projet ;</li>
+<li>distinguer source, travail, livrable, preuve et archive ;</li>
+<li>inventorier sans modifier ;</li>
+<li>donner une fonction à chaque dossier ;</li>
+<li>appliquer une convention de nommage ;</li>
+<li>repérer les données sensibles ;</li>
+<li>préparer une copie de travail.</li>
+</ul>
+<p>Sans cette organisation, Git risque d’enregistrer un périmètre mal compris.</p>
+<h2>Séance 22 — L’action locale contrôlée</h2>
+<p>La séance 22 a établi le cycle :</p>
+<pre><code class="language-text">LIRE → CADRER → PLANIFIER → MODIFIER → TESTER → RELIRE → RAPPORTER
+</code></pre>
+<p>Elle a ajouté, après contrôle :</p>
+<pre><code class="language-text">OBSERVER L’ÉTAT → SÉLECTIONNER LE FICHIER → RELIRE LE DIFF INDEXÉ → COMMITER LOCALEMENT
+</code></pre>
+<p>Le commit local est autorisé dans le socle validé de la séance 22. Il reste limité à un changement testé et relu. Aucun dépôt distant n’est requis.</p>
+<h2>Cas fil rouge</h2>
+<p>Le candidat connaît la copie pédagogique de la PWA. Il a identifié <code>README.md</code> comme fichier autorisé et les fichiers de code, de données, d’images, de manifeste et de service worker comme fichiers protégés.</p>
+<h2>Confusion fréquente</h2>
+<p>Un commit local n’envoie rien sur Internet. Il ne crée ni dépôt GitHub, ni Pull Request, ni site public.</p>
+<h2>Contrôle humain</h2>
+<p>Les preuves 21 et 22 doivent distinguer les propositions, les actions réelles, les tests et les éléments non testés.</p>
+<h2>Question de compréhension</h2>
+<p>Quel acquis de la séance 21 protège le candidat contre un <code>git init</code> lancé au mauvais niveau ?</p>
+<h2>Transition</h2>
+<p>Lorsque le projet grandit, ces acquis doivent être reliés par une méthode commune : le workflow.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-4">← Chapitre précédent</a><a href="#chapitre-6">Chapitre suivant →</a></footer></article><article id="chapitre-6" tabindex="-1" data-index="5"><p class="surtitre">LE GUIDE / 06</p><h2>6. Pourquoi un workflow devient nécessaire</h2><div class="texte"><h2>Objectif</h2>
+<p>Expliquer les problèmes résolus par une méthode partagée.</p>
+<h2>Sans workflow</h2>
+<p>Une personne peut modifier trop de fichiers, oublier le besoin initial, mélanger plusieurs intentions, déclarer un test sans résultat, partager des données privées ou publier une version non validée.</p>
+<h2>Avec workflow</h2>
+<p>Chaque étape répond à une question :</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Besoin</td>
+<td>Pourquoi agir ?</td>
+</tr>
+<tr>
+<td>Périmètre</td>
+<td>Sur quoi agir ?</td>
+</tr>
+<tr>
+<td>Rôle</td>
+<td>Qui agit et qui décide ?</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Que change-t-on ?</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Comment vérifier ?</td>
+</tr>
+<tr>
+<td>État</td>
+<td>Où se trouve le changement ?</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Qu’est-ce qui démontre le résultat ?</td>
+</tr>
+<tr>
+<td>Décision</td>
+<td>Qui autorise la suite ?</td>
+</tr>
+</tbody></table>
+<h2>Exemple</h2>
+<p>« Améliorer le projet » est trop vague. « Clarifier la section Lancement du <code>README.md</code>, sans modifier le code, puis vérifier les liens et relire le diff » est une action cadrée.</p>
+<h2>Confusion fréquente</h2>
+<p>Un workflow n’est pas une procédure rigide identique pour tous les projets. Une correction documentaire peut être plus courte qu’une nouvelle fonctionnalité.</p>
+<h2>Contrôle humain</h2>
+<p>L’humain adapte le niveau de contrôle au risque. Plus le changement est public, sensible ou difficile à annuler, plus le contrôle doit être explicite.</p>
+<h2>Question de compréhension</h2>
+<p>Quel élément du workflow empêche de perdre de vue le besoin initial ?</p>
+<h2>Transition</h2>
+<p>Le modèle mental suivant situe les objets locaux, distants et décisionnels.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-5">← Chapitre précédent</a><a href="#chapitre-7">Chapitre suivant →</a></footer></article><article id="chapitre-7" tabindex="-1" data-index="6"><p class="surtitre">LE GUIDE / 07</p><h2>7. Modèle mental : du local au distant</h2><div class="texte"><h2>Objectif</h2>
+<p>Voir comment une idée devient un changement partageable sans confondre les espaces.</p>
+<h2>Cycle complet en texte simple</h2>
+<pre><code class="language-text">PROJET ET BESOIN
+        ↓
+IDÉE CLAIRE + OBJECTIF + PÉRIMÈTRE
+        ↓
+ISSUE OU TÂCHE CADRÉE
+        ↓
+BRANCHE DE TRAVAIL
+        ↓
+PRODUCTION + TESTS
+        ↓
+SÉLECTION DES CHANGEMENTS
+        ↓
+COMMIT LOCAL
+        ↓ autorisation et contrôle
+PUSH VERS LE DÉPÔT DISTANT
+        ↓
+PULL REQUEST
+        ↓
+REVIEW + CORRECTIONS
+        ↓ décision humaine
+MERGE
+        ↓
+VERSION + DOCUMENTATION + RELEASE ÉVENTUELLE
+        ↓
+PUBLICATION ÉVENTUELLE SELON AUTORISATION
+        ↓
+RETOUR D’EXPÉRIENCE + PROCHAINE ISSUE
+</code></pre>
+<h2>Cycle en Mermaid</h2>
+<pre><code class="language-mermaid">flowchart TD
+    A[Projet et besoin] --&gt; B[Idée claire, objectif, périmètre]
+    B --&gt; C[Issue ou tâche cadrée]
+    C --&gt; D[Branche de travail]
+    D --&gt; E[Production et tests]
+    E --&gt; F[Sélection des changements]
+    F --&gt; G[Commit local]
+    G --&gt; H{Action distante autorisée ?}
+    H -- Non --&gt; P[Conserver et prouver l&#39;état local]
+    H -- Oui --&gt; I[Push]
+    I --&gt; J[Pull Request]
+    J --&gt; K[Review et corrections]
+    K --&gt; L{Merge validé ?}
+    L -- Non --&gt; K
+    L -- Oui --&gt; M[Merge]
+    M --&gt; N[Version, documentation, release éventuelle]
+    N --&gt; O[Publication éventuelle autorisée]
+    O --&gt; Q[Retour d&#39;expérience et prochaine issue]
+</code></pre>
+<h2>Cycle adaptable</h2>
+<p>Une petite correction n’exige pas toujours une release. Une tâche locale n’exige pas toujours une issue GitHub. La documentation peut commencer avant la fin. La publication ne découle jamais automatiquement d’un push.</p>
+<h2>Confusion fréquente</h2>
+<p>Le cycle est souvent dessiné comme une ligne. En réalité, la review peut renvoyer vers la production et les tests.</p>
+<h2>Contrôle humain</h2>
+<p>Les losanges du schéma représentent des décisions : autoriser l’action distante, accepter le changement, publier ou attendre.</p>
+<h2>Question de compréhension</h2>
+<p>À quel moment le changement quitte-t-il réellement l’ordinateur local ?</p>
+<h2>Transition</h2>
+<p>Pour répondre précisément, examinons les espaces internes de Git.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-6">← Chapitre précédent</a><a href="#chapitre-8">Chapitre suivant →</a></footer></article><article id="chapitre-8" tabindex="-1" data-index="7"><p class="surtitre">LE GUIDE / 08</p><h2>8. Git : rôle, espaces et objets</h2><div class="texte"><h2>Objectif</h2>
+<p>Distinguer le dossier de travail, l’index et l’historique local.</p>
+<h2>Les espaces Git en texte simple</h2>
+<pre><code class="language-text">DOSSIER DE TRAVAIL → INDEX → HISTORIQUE LOCAL → DÉPÔT DISTANT
+ fichiers actuels     sélection   commits          copie partagée
+</code></pre>
+<h2>Les espaces Git en Mermaid</h2>
+<pre><code class="language-mermaid">flowchart LR
+    W[Dossier de travail] --&gt;|git add CHEMIN| I[Index]
+    I --&gt;|git commit| L[Historique local]
+    L --&gt;|git push autorisé| R[Dépôt distant]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Espace ou objet</th>
+<th>Ce qu’il contient</th>
+<th>Question utile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dossier de travail</td>
+<td>État actuel des fichiers</td>
+<td>Qu’est-ce qui existe ou a changé ?</td>
+</tr>
+<tr>
+<td>Index, ou staging area</td>
+<td>Sélection préparée pour le prochain commit</td>
+<td>Qu’allons-nous enregistrer ?</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Instantané cohérent identifié dans l’historique</td>
+<td>Quelle étape avons-nous enregistrée ?</td>
+</tr>
+<tr>
+<td>Branche locale</td>
+<td>Nom mobile désignant une ligne de travail</td>
+<td>Sur quelle ligne travaillons-nous ?</td>
+</tr>
+<tr>
+<td>Dépôt local</td>
+<td>Objets et historique Git présents sur l’ordinateur</td>
+<td>Que peut-on consulter hors ligne ?</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>Adresse enregistrée d’un dépôt distant</td>
+<td>Vers quel dépôt pourrait-on échanger ?</td>
+</tr>
+</tbody></table>
+<h2>À comprendre avant la pratique</h2>
+<pre><code class="language-bash">git status
+git diff
+git add CHEMIN
+git diff --cached
+git commit -m &quot;Décrire une action cohérente&quot;
+git log --oneline
+git branch
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Lit ou modifie</th>
+<th>Lieu</th>
+<th>Contrôle préalable</th>
+<th>Confusion fréquente</th>
+<th>Étape</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>git status</code></td>
+<td>Lit principalement l’état et peut rafraîchir l’index technique</td>
+<td>Local</td>
+<td>Racine correcte</td>
+<td>Croire qu’il modifie le projet métier</td>
+<td>Observer</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>Lit les différences non indexées par défaut</td>
+<td>Local</td>
+<td>Chemins attendus</td>
+<td>Croire qu’il montre toujours le futur commit</td>
+<td>Produire/tester</td>
+</tr>
+<tr>
+<td><code>git add CHEMIN</code></td>
+<td>Modifie la sélection dans l’index</td>
+<td>Local</td>
+<td>Diff et chemin relus</td>
+<td>Croire qu’il publie</td>
+<td>Sélection</td>
+</tr>
+<tr>
+<td><code>git diff --cached</code></td>
+<td>Lit le contenu préparé pour le commit</td>
+<td>Local</td>
+<td>Index préparé</td>
+<td>Le confondre avec <code>git diff</code></td>
+<td>Contrôle</td>
+</tr>
+<tr>
+<td><code>git commit -m</code></td>
+<td>Crée un commit local à partir de l’index</td>
+<td>Local</td>
+<td>Tests, sécurité et diff indexé</td>
+<td>Le confondre avec une sauvegarde totale</td>
+<td>Commit</td>
+</tr>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>Lit l’historique</td>
+<td>Local</td>
+<td>Dépôt confirmé</td>
+<td>Croire que tous les fichiers du disque sont historisés</td>
+<td>Preuve</td>
+</tr>
+<tr>
+<td><code>git branch</code></td>
+<td>Lit ou gère les noms de branches selon les options</td>
+<td>Local</td>
+<td>État compris</td>
+<td>Confondre branche et copie de dossier</td>
+<td>Branche</td>
+</tr>
+</tbody></table>
+<h2>Ce que Git ne garantit pas</h2>
+<p>Git ne garantit ni la qualité métier, ni la réussite des tests, ni l’absence de secret, ni l’autorisation de publier.</p>
+<h2>Confusion fréquente</h2>
+<p>L’index n’est pas une copie visible dans un dossier ordinaire. C’est la sélection Git du prochain commit.</p>
+<h2>Contrôle humain</h2>
+<p>Avant un commit, l’humain vérifie la racine, les fichiers sélectionnés, le contenu, les tests et le message.</p>
+<h2>Question de compréhension</h2>
+<p>Quelle commande permet de lire précisément ce qui est préparé pour le prochain commit ?</p>
+<h2>Transition</h2>
+<p>Git fonctionne localement. GitHub ajoute un espace distant et des mécanismes de collaboration.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-7">← Chapitre précédent</a><a href="#chapitre-9">Chapitre suivant →</a></footer></article><article id="chapitre-9" tabindex="-1" data-index="8"><p class="surtitre">LE GUIDE / 09</p><h2>9. GitHub : rôle, collaboration et droits</h2><div class="texte"><h2>Objectif</h2>
+<p>Comprendre ce que GitHub ajoute sans le confondre avec Git.</p>
+<h2>Explication</h2>
+<p>GitHub héberge des dépôts Git et organise le travail autour d’eux. Il ajoute notamment :</p>
+<ul>
+<li>la visibilité et les permissions ;</li>
+<li>les issues ;</li>
+<li>les branches distantes ;</li>
+<li>les Pull Requests ;</li>
+<li>les discussions de review ;</li>
+<li>les règles de protection ;</li>
+<li>les releases ;</li>
+<li>GitHub Pages pour certains sites statiques.</li>
+</ul>
+<h2>Git et GitHub comparés</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Git</th>
+<th>GitHub</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nature</td>
+<td>Système de gestion de versions</td>
+<td>Plateforme d’hébergement et de collaboration</td>
+</tr>
+<tr>
+<td>Lieu</td>
+<td>Principalement local</td>
+<td>Service distant</td>
+</tr>
+<tr>
+<td>Connexion Internet</td>
+<td>Non requise pour le travail local</td>
+<td>Requise pour les échanges avec la plateforme</td>
+</tr>
+<tr>
+<td>Objets principaux</td>
+<td>Index, commits, branches, tags</td>
+<td>Dépôts, issues, PR, reviews, permissions, releases</td>
+</tr>
+<tr>
+<td>Risque principal</td>
+<td>Mauvais périmètre ou historique confus</td>
+<td>Mauvais dépôt, visibilité ou données exposées</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>État, diff, identifiant de commit</td>
+<td>URL contrôlée, PR, review, état du dépôt</td>
+</tr>
+</tbody></table>
+<h2>Commandes de liaison à comprendre</h2>
+<pre><code class="language-bash">git remote -v
+git push
+git pull
+git clone
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Effet conceptuel</th>
+<th>Lieu d’action</th>
+<th>Contrôle préalable</th>
+<th>Risque de confusion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>git remote -v</code></td>
+<td>Affiche les adresses distantes connues</td>
+<td>Configuration locale</td>
+<td>Masquer une URL sensible si nécessaire</td>
+<td>Croire qu’un remote prouve un push</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>Transmet des commits vers un distant</td>
+<td>Local vers distant</td>
+<td>Autorisation, dépôt, branche, historique, secrets</td>
+<td>Le confondre avec une publication de site</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Récupère puis intègre selon la configuration</td>
+<td>Distant vers local</td>
+<td>État local et stratégie compris</td>
+<td>Le traiter comme une simple lecture</td>
+</tr>
+<tr>
+<td><code>git clone</code></td>
+<td>Crée une copie locale à partir d’un dépôt</td>
+<td>Distant vers local</td>
+<td>Destination et droits vérifiés</td>
+<td>Le confondre avec un téléchargement sans historique</td>
+</tr>
+</tbody></table>
+<p>Ces commandes ne sont pas à exécuter pendant la séance 23.</p>
+<h2>Confusion fréquente</h2>
+<p>Un dépôt privé limite la visibilité, mais ne rend pas acceptable le stockage d’un mot de passe ou d’un token.</p>
+<h2>Contrôle humain</h2>
+<p>L’humain décide qui peut lire, écrire, approuver, fusionner ou publier.</p>
+<h2>Question de compréhension</h2>
+<p>Quelle valeur GitHub ajoute-t-il à un historique Git déjà présent localement ?</p>
+<h2>Transition</h2>
+<p>Les objets locaux et distants s’articulent dans un cycle en huit étapes.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-8">← Chapitre précédent</a><a href="#chapitre-10">Chapitre suivant →</a></footer></article><article id="chapitre-10" tabindex="-1" data-index="9"><p class="surtitre">LE GUIDE / 10</p><h2>10. Le cycle fondamental du développement moderne</h2><div class="texte"><h2>Objectif</h2>
+<p>Mémoriser les huit étapes et leur logique.</p>
+<h2>Cycle en texte simple</h2>
+<pre><code class="language-text">IDÉE
+  → ISSUE
+  → BRANCHE
+  → PRODUIRE / TESTER
+  → COMMIT
+  → PUSH / PULL REQUEST
+  → REVIEW / MERGE
+  → RELEASE / DOCUMENTATION
+  → AMÉLIORER, VERSIONNER, RECOMMENCER
+</code></pre>
+<h2>Cycle en Mermaid</h2>
+<pre><code class="language-mermaid">flowchart LR
+    A[1. Idée claire] --&gt; B[2. Cadrage et issue]
+    B --&gt; C[3. Branche]
+    C --&gt; D[4. Produire et tester]
+    D --&gt; E[5. Commit]
+    E --&gt; F[6. Push et Pull Request]
+    F --&gt; G[7. Review et merge]
+    G --&gt; H[8. Release et documentation]
+    H --&gt; A
+</code></pre>
+<h2>Lecture corrigée de l’affiche</h2>
+<p>L’affiche donne une structure juste et mémorisable. Quelques précisions sont indispensables :</p>
+<ul>
+<li>une issue est utile mais non obligatoire pour toute petite action locale ;</li>
+<li>une branche peut rester locale avant d’être publiée ;</li>
+<li><code>push</code> et Pull Request sont deux opérations distinctes ;</li>
+<li>review et merge ne sont pas automatiques ;</li>
+<li>une release n’est pas nécessaire pour chaque commit ;</li>
+<li>documentation et preuve se construisent pendant tout le cycle ;</li>
+<li>publier un site est une décision séparée.</li>
+</ul>
+<h2>Question de compréhension</h2>
+<p>Pourquoi l’étape 8 renvoie-t-elle vers une nouvelle idée ou amélioration ?</p>
+<h2>Transition</h2>
+<p>Examinons maintenant chaque étape avec la même grille de contrôle.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-9">← Chapitre précédent</a><a href="#chapitre-11">Chapitre suivant →</a></footer></article><article id="chapitre-11" tabindex="-1" data-index="10"><p class="surtitre">LE GUIDE / 11</p><h2>11. Étape 1 — Idée claire</h2><div class="texte"><h2>Définition</h2>
+<p>Une idée claire relie un besoin, un public, un résultat et un critère de réussite.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Elle empêche de commencer par l’outil ou la commande avant de savoir ce qui doit changer.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>Projet observé, besoin exprimé</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Reformuler le besoin et le résultat</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>Fiche de cadrage, README, échange humain</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Aucun enregistrement requis à ce stade</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Aucun, sauf consultation d’un contexte existant</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Poser des questions, distinguer faits et hypothèses</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Confirmer le besoin et le public</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Phrase d’objectif claire</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Résultat vérifiable et périmètre réaliste</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Cadrage daté ou note validée</td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>« Améliorer tout le projet »</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Choisir une modification courte</td>
+</tr>
+</tbody></table>
+<h2>Exemple fil rouge</h2>
+<pre><code class="language-text">Besoin : un nouveau candidat ne comprend pas comment lancer la PWA localement.
+Résultat : clarifier la section Lancement du README.
+Critère : une personne peut suivre les étapes sans modifier le code.
+</code></pre>
+<h2>Contrôle humain</h2>
+<p>Le pilote confirme que le besoin est pédagogique et que le fichier visé peut être modifié.</p>
+<h2>Question de compréhension</h2>
+<p>Quel critère permettrait de vérifier que la clarification du README est réussie ?</p>
+<h2>Transition</h2>
+<p>L’idée doit maintenant devenir une tâche cadrée.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-10">← Chapitre précédent</a><a href="#chapitre-12">Chapitre suivant →</a></footer></article><article id="chapitre-12" tabindex="-1" data-index="11"><p class="surtitre">LE GUIDE / 12</p><h2>12. Étape 2 — Cadrage et issue</h2><div class="texte"><h2>Définition</h2>
+<p>Une issue est un élément de suivi qui décrit un besoin, une anomalie ou un résultat attendu. Le cadrage existe même si aucune issue GitHub n’est créée.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Elle rend la demande visible, limitée et vérifiable.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>Idée claire validée</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Définir contexte, périmètre, exclusions et critères</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>Fiche locale ou issue GitHub</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Peut versionner une fiche locale</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Héberger et suivre une issue si le dépôt existe</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Proposer une structure d’issue</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Valider le périmètre et les critères</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Tâche compréhensible</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Aucun fichier protégé dans le périmètre</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Issue ou fiche de tâche</td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>Issue vague sans critère d’acceptation</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Rédiger l’issue réelle ou simulée</td>
+</tr>
+</tbody></table>
+<h2>Exemple fil rouge</h2>
+<pre><code class="language-text">Titre : Clarifier le lancement local dans le README
+Fichier autorisé : README.md
+Fichiers protégés : application, données, images, manifeste, service worker
+Test : relire les commandes et vérifier les liens documentaires
+Hors périmètre : modifier le code ou publier le site
+</code></pre>
+<h2>Contrôle humain</h2>
+<p>Une issue ne donne pas automatiquement l’autorisation de modifier ou de publier.</p>
+<h2>Question de compréhension</h2>
+<p>Pourquoi une issue peut-elle être utile même lorsque le changement semble petit ?</p>
+<h2>Transition</h2>
+<p>Une branche peut ensuite isoler la ligne de travail correspondant à cette tâche.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-11">← Chapitre précédent</a><a href="#chapitre-13">Chapitre suivant →</a></footer></article><article id="chapitre-13" tabindex="-1" data-index="12"><p class="surtitre">LE GUIDE / 13</p><h2>13. Étape 3 — Branche</h2><div class="texte"><h2>Définition</h2>
+<p>Une branche est un nom qui désigne une ligne d’évolution dans l’historique Git. Elle ne constitue pas une copie ordinaire du dossier.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Elle permet de travailler sur un objectif sans intégrer immédiatement le changement à la branche de référence.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>Tâche cadrée et dépôt local compris</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Choisir une branche courte et explicite</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Créer et suivre la branche locale</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Recevoir éventuellement une branche publiée</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Proposer un nom cohérent</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Confirmer le point de départ et la convention</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Branche active identifiable</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>État local propre ou compris</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Nom de branche et état observé</td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>Croire que la branche est déjà sur GitHub</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Prévoir <code>docs/clarifier-readme-lancement</code></td>
+</tr>
+</tbody></table>
+<h2>Branche et copie de dossier</h2>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Branche Git</th>
+<th>Copie de dossier</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Traçabilité</td>
+<td>Reliée à l’historique</td>
+<td>Dépend du nom et de la discipline humaine</td>
+</tr>
+<tr>
+<td>Comparaison</td>
+<td>Diff et commits disponibles</td>
+<td>Comparaison manuelle souvent difficile</td>
+</tr>
+<tr>
+<td>Intégration</td>
+<td>Merge possible</td>
+<td>Copie manuelle des fichiers</td>
+</tr>
+<tr>
+<td>Risque</td>
+<td>Mauvaise branche ou conflits</td>
+<td>Doublons, divergence, noms ambigus</td>
+</tr>
+<tr>
+<td>Usage</td>
+<td>Ligne de travail versionnée</td>
+<td>Sauvegarde ou environnement isolé selon besoin</td>
+</tr>
+</tbody></table>
+<h2>Contrôle humain</h2>
+<p>Le formateur confirme que le candidat comprend la branche avant toute création pendant la séance 24.</p>
+<h2>Question de compréhension</h2>
+<p>Une branche créée localement est-elle automatiquement visible sur GitHub ?</p>
+<h2>Transition</h2>
+<p>La branche accueille ensuite une production limitée et testée.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-12">← Chapitre précédent</a><a href="#chapitre-14">Chapitre suivant →</a></footer></article><article id="chapitre-14" tabindex="-1" data-index="13"><p class="surtitre">LE GUIDE / 14</p><h2>14. Étape 4 — Produire et tester</h2><div class="texte"><h2>Définition</h2>
+<p>Produire consiste à modifier le contenu autorisé. Tester consiste à comparer le résultat attendu au résultat observé.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Un changement non testé n’est qu’une hypothèse.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>Périmètre, branche et test prévu</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Modifier peu, tester, relire</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>VS Code, navigateur, terminal</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Montrer les différences</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Aucun pendant la production locale</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Lire, proposer, modifier dans les limites, expliquer le diff</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Autoriser la modification et interpréter le test</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Fichier modifié et résultat du test</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Fichiers changés, contenu, sécurité, attendu/observé</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Diff, résultat de test et rapport</td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>Déclarer « testé » sans observation</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Définir un test réaliste du README</td>
+</tr>
+</tbody></table>
+<h2>Exemple fil rouge</h2>
+<p>Seul <code>README.md</code> change. La PWA est ouverte avant et après par serveur HTTP local. Les commandes documentées et les liens sont vérifiés. Le code reste intact.</p>
+<h2>Confusion fréquente</h2>
+<p>L’absence d’erreur visible ne prouve pas que tous les critères sont satisfaits.</p>
+<h2>Contrôle humain</h2>
+<p>Le résultat est noté <code>RÉUSSI</code>, <code>ÉCHEC</code> ou <code>NON TESTÉ</code>, avec une observation.</p>
+<h2>Question de compréhension</h2>
+<p>Pourquoi le test doit-il être défini avant la modification ?</p>
+<h2>Transition</h2>
+<p>Après production et test, il faut sélectionner une étape cohérente dans l’historique.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-13">← Chapitre précédent</a><a href="#chapitre-15">Chapitre suivant →</a></footer></article><article id="chapitre-15" tabindex="-1" data-index="14"><p class="surtitre">LE GUIDE / 15</p><h2>15. Étape 5 — Commit</h2><div class="texte"><h2>Définition</h2>
+<p>Un commit est un enregistrement local identifié, construit à partir de la sélection présente dans l’index.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Il donne un point de repère à l’histoire du projet et explique une intention cohérente.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>Changement testé et index relu</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Enregistrer un seul sujet cohérent</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Créer l’objet commit et déplacer la branche</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Aucun tant qu’il n’y a pas de push</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Résumer le diff et proposer un message</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Autoriser le commit et choisir le message</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Identifiant, message et historique</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Diff indexé, identité Git, fichiers inclus</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Identifiant court et <code>git log</code></td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>Message « mise à jour » ou plusieurs sujets</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Prévoir <code>docs: clarifier le lancement local</code></td>
+</tr>
+</tbody></table>
+<h2>Commit et push</h2>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Commit</th>
+<th>Push</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nature</td>
+<td>Enregistrement</td>
+<td>Transfert de commits</td>
+</tr>
+<tr>
+<td>Lieu principal</td>
+<td>Dépôt local</td>
+<td>Local vers distant</td>
+</tr>
+<tr>
+<td>Connexion</td>
+<td>Non nécessaire</td>
+<td>Nécessaire</td>
+</tr>
+<tr>
+<td>Visibilité GitHub</td>
+<td>Aucune nouvelle visibilité</td>
+<td>Commits visibles selon les droits</td>
+</tr>
+<tr>
+<td>Autorisation distante</td>
+<td>Non</td>
+<td>Oui</td>
+</tr>
+</tbody></table>
+<h2>Confusion fréquente</h2>
+<p>Un commit ne sauvegarde pas automatiquement les fichiers non suivis ou non sélectionnés.</p>
+<h2>Contrôle humain</h2>
+<p>Le message décrit l’action et le résultat, sans annoncer un test ou une validation non réalisés.</p>
+<h2>Question de compréhension</h2>
+<p>Pourquoi faut-il relire <code>git diff --cached</code> avant le commit ?</p>
+<h2>Transition</h2>
+<p>Le commit reste local jusqu’à une action de transfert autorisée.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-14">← Chapitre précédent</a><a href="#chapitre-16">Chapitre suivant →</a></footer></article><article id="chapitre-16" tabindex="-1" data-index="15"><p class="surtitre">LE GUIDE / 16</p><h2>16. Étape 6 — Push et Pull Request</h2><div class="texte"><h2>Définition</h2>
+<p>Le <code>push</code> transmet des commits vers un dépôt distant. Une Pull Request propose ensuite l’intégration d’une branche et ouvre un espace de discussion et de contrôle.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Elle rend la proposition accessible aux personnes autorisées sans l’intégrer automatiquement.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>Commits contrôlés, remote vérifié, autorisation</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Publier la branche puis présenter le changement</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>Git pour le push, GitHub pour la PR</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Transférer les objets et références</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Afficher la comparaison et organiser la discussion</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Préparer le résumé, les tests et les risques</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Autoriser le push et l’ouverture de la PR</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Branche distante et PR ouverte</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Dépôt, visibilité, commits, données, branche cible</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>État distant et référence de PR</td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>Croire qu’une PR ouverte est déjà fusionnée</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Rédiger une PR simulée ou prévue</td>
+</tr>
+</tbody></table>
+<h2>Push et publication</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th align="right">Dépôt mis à jour ?</th>
+<th align="right">Site publié ?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Commit local</td>
+<td align="right">Non</td>
+<td align="right">Non</td>
+</tr>
+<tr>
+<td>Push vers GitHub</td>
+<td align="right">Oui</td>
+<td align="right">Pas nécessairement</td>
+</tr>
+<tr>
+<td>GitHub Pages configuré et déployé</td>
+<td align="right">Oui</td>
+<td align="right">Oui, après traitement et contrôle</td>
+</tr>
+</tbody></table>
+<h2>Réservé à la séance 24</h2>
+<p>Aucune procédure de connexion ou de publication n’est exécutée dans cette séance. Le candidat doit seulement expliquer les prérequis, risques, résultats et preuves.</p>
+<h2>Contrôle humain</h2>
+<p>L’autorisation doit nommer le dépôt, la branche, la visibilité et l’action permise.</p>
+<h2>Question de compréhension</h2>
+<p>Pourquoi le push et la Pull Request sont-ils deux opérations différentes ?</p>
+<h2>Transition</h2>
+<p>La proposition distante doit ensuite être examinée avant intégration.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-15">← Chapitre précédent</a><a href="#chapitre-17">Chapitre suivant →</a></footer></article><article id="chapitre-17" tabindex="-1" data-index="16"><p class="surtitre">LE GUIDE / 17</p><h2>17. Étape 7 — Review et merge</h2><div class="texte"><h2>Définition</h2>
+<p>La review examine le changement. Le merge intègre une branche dans une autre après décision.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Elle sépare la production de l’acceptation et permet de demander des corrections.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>PR claire, diff, tests et critères</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Relire, commenter, corriger, décider</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>GitHub et outils de test</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Comparer et intégrer les historiques</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Organiser commentaires, décisions et merge</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Résumer, repérer incohérences et risques</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Approuver, demander des changements, fusionner</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Review et état de la PR</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Besoin, diff, tests, sécurité, documentation</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Commentaire, approbation ou demande de modification</td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>Approuver sans lire le diff</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Préparer une checklist de review</td>
+</tr>
+</tbody></table>
+<h2>Pull Request et merge</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ouvrir une PR</td>
+<td>Proposer et rendre le changement examinable</td>
+</tr>
+<tr>
+<td>Commenter</td>
+<td>Fournir une observation sans décision finale</td>
+</tr>
+<tr>
+<td>Approuver</td>
+<td>Donner un avis favorable selon les droits</td>
+</tr>
+<tr>
+<td>Demander des modifications</td>
+<td>Bloquer ou reporter l’intégration selon les règles</td>
+</tr>
+<tr>
+<td>Merger</td>
+<td>Intégrer effectivement la branche dans la cible</td>
+</tr>
+</tbody></table>
+<h2>Confusion fréquente</h2>
+<p>Une review technique ne garantit pas que le contenu métier est juste ou juridiquement publiable.</p>
+<h2>Contrôle humain</h2>
+<p>Le pilote ou le rôle autorisé décide du merge selon les règles du projet.</p>
+<h2>Question de compréhension</h2>
+<p>Que peut-il encore se passer entre l’ouverture d’une PR et son merge ?</p>
+<h2>Transition</h2>
+<p>Après intégration, le projet peut être documenté, versionné et éventuellement diffusé.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-16">← Chapitre précédent</a><a href="#chapitre-18">Chapitre suivant →</a></footer></article><article id="chapitre-18" tabindex="-1" data-index="17"><p class="surtitre">LE GUIDE / 18</p><h2>18. Étape 8 — Release et documentation</h2><div class="texte"><h2>Définition</h2>
+<p>Une release identifie une version destinée à être présentée ou diffusée. La documentation explique le projet, ses usages, ses contrôles et ses limites.</p>
+<h2>Pourquoi cette étape existe</h2>
+<p>Elle transforme un état technique en version compréhensible par un public.</p>
+<h2>Grille de l’étape</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrée nécessaire</td>
+<td>Ensemble cohérent intégré et validé</td>
+</tr>
+<tr>
+<td>Action attendue</td>
+<td>Documenter, décider si une version doit être nommée</td>
+</tr>
+<tr>
+<td>Outil principal</td>
+<td>README, notes de version, GitHub Releases éventuel</td>
+</tr>
+<tr>
+<td>Rôle de Git</td>
+<td>Fournir le commit ou tag de référence</td>
+</tr>
+<tr>
+<td>Rôle de GitHub</td>
+<td>Présenter éventuellement la release et ses actifs</td>
+</tr>
+<tr>
+<td>Assistance IA</td>
+<td>Rédiger à partir des faits et changements réels</td>
+</tr>
+<tr>
+<td>Décision humaine</td>
+<td>Déclarer la version diffusable et autoriser la publication</td>
+</tr>
+<tr>
+<td>Sortie observable</td>
+<td>Documentation à jour, release éventuelle</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Fidélité, tests, limites, droits, données</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Version, notes et décision</td>
+</tr>
+<tr>
+<td>Erreur fréquente</td>
+<td>Créer une release pour chaque petit commit</td>
+</tr>
+<tr>
+<td>Préparation S24</td>
+<td>Décider si la release est justifiée ou <code>NON EXÉCUTÉE</code></td>
+</tr>
+</tbody></table>
+<h2>Documentation et release</h2>
+<p>La documentation accompagne tout le cycle. Une release est un événement ponctuel. Un projet peut avoir une documentation utile sans release formelle.</p>
+<h2>Boucle d’amélioration</h2>
+<pre><code class="language-text">MESURER → APPRENDRE → AMÉLIORER → VERSIONNER → RECOMMENCER
+</code></pre>
+<h2>Contrôle humain</h2>
+<p>Le statut <code>VALIDÉ</code> ne découle ni d’un commit, ni d’un merge, ni d’une release. Il est attribué par le pilote humain.</p>
+<h2>Question de compréhension</h2>
+<p>Dans quel cas une correction du README ne justifierait-elle pas une nouvelle release ?</p>
+<h2>Transition</h2>
+<p>Avant de parler de publication, séparons clairement Git, GitHub et GitHub Pages.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-17">← Chapitre précédent</a><a href="#chapitre-19">Chapitre suivant →</a></footer></article><article id="chapitre-19" tabindex="-1" data-index="18"><p class="surtitre">LE GUIDE / 19</p><h2>19. Git, GitHub et GitHub Pages : ne plus les confondre</h2><div class="texte"><h2>Objectif</h2>
+<p>Distinguer versionnement, hébergement du dépôt et publication d’un site.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Fonction</th>
+<th>Contenu visible</th>
+<th>Déclenchement</th>
+<th>Ne garantit pas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Git</td>
+<td>Versionner localement</td>
+<td>Historique sur l’ordinateur</td>
+<td>Commandes locales</td>
+<td>Sauvegarde externe ou validation</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Héberger et collaborer</td>
+<td>Dépôt selon sa visibilité</td>
+<td>Push et actions sur la plateforme</td>
+<td>Publication d’un site</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>Servir un site statique</td>
+<td>Pages web publiques selon configuration</td>
+<td>Configuration et déploiement</td>
+<td>Qualité, sécurité ou validation métier</td>
+</tr>
+</tbody></table>
+<h2>Local et distant</h2>
+<table>
+<thead>
+<tr>
+<th>Espace</th>
+<th>Emplacement</th>
+<th>Droits</th>
+<th>Synchronisation</th>
+<th>Preuve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dossier local</td>
+<td>Poste du candidat</td>
+<td>Système local</td>
+<td>Modifications directes</td>
+<td>Chemin et fichiers</td>
+</tr>
+<tr>
+<td>Dépôt Git local</td>
+<td>Dossier <code>.git</code> associé</td>
+<td>Accès local</td>
+<td>Commits locaux</td>
+<td>Log et statut</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>Adresse stockée localement</td>
+<td>Aucun contenu en soi</td>
+<td>Indique une destination</td>
+<td><code>git remote -v</code></td>
+</tr>
+<tr>
+<td>Dépôt GitHub</td>
+<td>Plateforme distante</td>
+<td>Visibilité et permissions</td>
+<td>Push, fetch, pull</td>
+<td>Page du dépôt</td>
+</tr>
+</tbody></table>
+<h2>Exemple</h2>
+<p>Le dépôt <code>guide-git-pratique</code> peut contenir le code source. Son URL GitHub Pages présente le site produit à partir d’une configuration de publication. Mettre à jour le dépôt ne signifie pas, à lui seul, que le site est correctement déployé ou validé.</p>
+<h2>Confusion fréquente</h2>
+<p>« Mon fichier apparaît sur GitHub » et « mon site est accessible par une URL Pages » sont deux constats différents.</p>
+<h2>Contrôle humain</h2>
+<p>Avant publication : vérifier les chemins relatifs, le contenu public, les secrets, les droits, le rendu et l’URL finale.</p>
+<h2>Question de compréhension</h2>
+<p>Quelles vérifications supplémentaires faut-il faire après un push si l’objectif final est un site GitHub Pages ?</p>
+<h2>Transition</h2>
+<p>Ces outils n’ont de sens que si leurs rôles et limites sont clairement attribués.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-18">← Chapitre précédent</a><a href="#chapitre-20">Chapitre suivant →</a></footer></article><article id="chapitre-20" tabindex="-1" data-index="19"><p class="surtitre">LE GUIDE / 20</p><h2>20. Rôles de VS Code, Codex, Git, GitHub et de l’humain</h2><div class="texte"><h2>Objectif</h2>
+<p>Attribuer à chaque élément sa fonction et son contrôle.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Lieu</th>
+<th>Rôle principal</th>
+<th>Action typique</th>
+<th>Ce qu’il ne garantit pas</th>
+<th>Contrôle humain</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dossier de travail</td>
+<td>Local</td>
+<td>Contenir l’état actuel</td>
+<td>Lire ou modifier un fichier</td>
+<td>Historique ou sauvegarde</td>
+<td>Confirmer la racine</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>Local</td>
+<td>Explorer et éditer</td>
+<td>Ouvrir, rechercher, comparer</td>
+<td>Qualité métier</td>
+<td>Relire les fichiers</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td>Local/agent selon environnement</td>
+<td>Assister lecture, plan, production et contrôle</td>
+<td>Analyser, proposer, modifier dans les permissions</td>
+<td>Validation finale</td>
+<td>Cadrer et vérifier</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Local</td>
+<td>Versionner</td>
+<td>Diff, index, commit, branche</td>
+<td>Collaboration distante</td>
+<td>Contrôler périmètre et historique</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>Local</td>
+<td>Préparer le prochain commit</td>
+<td>Sélectionner des chemins</td>
+<td>Qualité du contenu</td>
+<td>Relire le diff indexé</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Local</td>
+<td>Enregistrer une étape</td>
+<td>Créer un point d’historique</td>
+<td>Publication</td>
+<td>Valider cohérence et message</td>
+</tr>
+<tr>
+<td>Branche</td>
+<td>Local ou distante</td>
+<td>Isoler une ligne de travail</td>
+<td>Porter un objectif</td>
+<td>Absence de conflit</td>
+<td>Choisir départ et cible</td>
+</tr>
+<tr>
+<td>Dépôt local</td>
+<td>Local</td>
+<td>Conserver l’historique</td>
+<td>Consulter le log</td>
+<td>Copie externe</td>
+<td>Vérifier la racine</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>Configuration locale</td>
+<td>Nommer une destination distante</td>
+<td>Associer une URL</td>
+<td>Transfert réel</td>
+<td>Vérifier l’adresse</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Distant</td>
+<td>Héberger et collaborer</td>
+<td>Dépôt, droits, discussions</td>
+<td>Validation métier</td>
+<td>Gérer visibilité et accès</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>Distant ou simulée localement</td>
+<td>Cadrer et suivre un besoin</td>
+<td>Décrire des critères</td>
+<td>Autorisation automatique</td>
+<td>Valider le besoin</td>
+</tr>
+<tr>
+<td>Pull Request</td>
+<td>Distant ou simulée</td>
+<td>Proposer une intégration</td>
+<td>Présenter diff et tests</td>
+<td>Merge automatique</td>
+<td>Examiner et décider</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Distant ou documentée</td>
+<td>Évaluer la proposition</td>
+<td>Commenter, approuver, demander</td>
+<td>Qualité absolue</td>
+<td>Assumer la décision</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>Git/GitHub</td>
+<td>Intégrer des historiques</td>
+<td>Fusionner une branche</td>
+<td>Publication ou release</td>
+<td>Autoriser l’intégration</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>Distant ou documentaire</td>
+<td>Nommer une version diffusable</td>
+<td>Publier des notes</td>
+<td>Qualité ou conformité</td>
+<td>Autoriser la diffusion</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>Distant/public</td>
+<td>Publier un site statique</td>
+<td>Déployer une source configurée</td>
+<td>Validation du contenu</td>
+<td>Contrôler le site public</td>
+</tr>
+<tr>
+<td>README</td>
+<td>Projet</td>
+<td>Transmettre le projet</td>
+<td>Documenter usage et limites</td>
+<td>Exactitude sans relecture</td>
+<td>Vérifier les faits</td>
+</tr>
+<tr>
+<td>Preuve pédagogique</td>
+<td>Projet/portfolio</td>
+<td>Démontrer l’apprentissage</td>
+<td>Relier action et résultat</td>
+<td>Validation automatique</td>
+<td>Évaluer la maîtrise</td>
+</tr>
+<tr>
+<td>Pilote humain</td>
+<td>Gouvernance</td>
+<td>Décider et valider</td>
+<td>Autoriser, arbitrer, signer</td>
+<td>Infaillibilité sans preuve</td>
+<td>S’appuyer sur les contrôles</td>
+</tr>
+</tbody></table>
+<h2>Gouvernance LN-IA en texte simple</h2>
+<pre><code class="language-text">IA PROPOSE → CANDIDAT COMPREND → GIT TRACE → GITHUB PARTAGE
+→ HUMAIN CONTRÔLE → PREUVE VALIDE L’APPRENTISSAGE
+</code></pre>
+<h2>Gouvernance LN-IA en Mermaid</h2>
+<pre><code class="language-mermaid">flowchart LR
+    A[IA propose] --&gt; B[Candidat comprend]
+    B --&gt; C[Git trace]
+    C --&gt; D[GitHub partage si autorisé]
+    D --&gt; E[Humain contrôle et décide]
+    E --&gt; F[Preuve démontre l&#39;apprentissage]
+</code></pre>
+<h2>Rôle de l’IA</h2>
+<table>
+<thead>
+<tr>
+<th>L’IA peut assister</th>
+<th>L’IA doit demander un accord</th>
+<th>L’IA ne peut pas valider</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lire une arborescence</td>
+<td>Modifier un fichier substantiel</td>
+<td>Le besoin métier final</td>
+</tr>
+<tr>
+<td>Résumer un état</td>
+<td>Créer un commit si l’accord est requis</td>
+<td>La conformité juridique</td>
+</tr>
+<tr>
+<td>Proposer un plan</td>
+<td>Exécuter une action distante</td>
+<td>La publication publique</td>
+</tr>
+<tr>
+<td>Expliquer une commande</td>
+<td>Ouvrir une PR réelle</td>
+<td>Le statut <code>VALIDÉ</code></td>
+</tr>
+<tr>
+<td>Préparer une issue</td>
+<td>Fusionner une branche</td>
+<td>La réussite humaine</td>
+</tr>
+<tr>
+<td>Proposer un nom de branche</td>
+<td>Créer une release</td>
+<td>La maîtrise du candidat</td>
+</tr>
+<tr>
+<td>Analyser un diff</td>
+<td>Publier un site</td>
+<td>L’autorisation du pilote</td>
+</tr>
+<tr>
+<td>Proposer un message de commit</td>
+<td>Modifier les droits</td>
+<td>La qualité métier absolue</td>
+</tr>
+<tr>
+<td>Préparer une PR</td>
+<td>Exposer une nouvelle donnée</td>
+<td></td>
+</tr>
+<tr>
+<td>Repérer un risque</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rédiger une documentation fondée sur les faits</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2>Question de compréhension</h2>
+<p>Pourquoi une analyse correcte de Codex ne suffit-elle pas pour attribuer le statut <code>VALIDÉ</code> ?</p>
+<h2>Transition</h2>
+<p>La gouvernance commence par la protection des données, des droits et des identités.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-19">← Chapitre précédent</a><a href="#chapitre-21">Chapitre suivant →</a></footer></article><article id="chapitre-21" tabindex="-1" data-index="20"><p class="surtitre">LE GUIDE / 21</p><h2>21. Sécurité, permissions et contrôle</h2><div class="texte"><h2>Objectif</h2>
+<p>Appliquer un contrôle avant toute trace partagée.</p>
+<h2>Chaîne de sécurité</h2>
+<pre><code class="language-text">REPÉRER → EXCLURE → RELIRE → AUTORISER → AGIR → CONTRÔLER → PROUVER
+</code></pre>
+<h2>Éléments à protéger</h2>
+<ul>
+<li>mots de passe ;</li>
+<li>tokens et jetons d’accès ;</li>
+<li>clés API ;</li>
+<li>clés privées ;</li>
+<li>fichiers <code>.env</code> réels ;</li>
+<li>données personnelles ;</li>
+<li>listes nominatives ;</li>
+<li>captures affichant une adresse ou un identifiant privé ;</li>
+<li>fichiers internes non destinés au dépôt ;</li>
+<li>identité Git non autorisée.</li>
+</ul>
+<h2>Avant chaque seuil</h2>
+<table>
+<thead>
+<tr>
+<th>Seuil</th>
+<th>Contrôles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Avant Git</td>
+<td>Racine, copie de travail, données et fichiers privés</td>
+</tr>
+<tr>
+<td>Avant <code>git add</code></td>
+<td><code>.gitignore</code>, chemins précis, secrets, caches, sauvegardes</td>
+</tr>
+<tr>
+<td>Avant commit</td>
+<td>Diff indexé, test, identité Git, message</td>
+</tr>
+<tr>
+<td>Avant push</td>
+<td>Autorisation, remote, visibilité, historique complet concerné</td>
+</tr>
+<tr>
+<td>Avant PR</td>
+<td>Branche cible, résumé, tests, risques, données</td>
+</tr>
+<tr>
+<td>Avant merge</td>
+<td>Review, critères, corrections et décision</td>
+</tr>
+<tr>
+<td>Avant publication</td>
+<td>Contenu public, droits, rendu, URL, mentions et validation</td>
+</tr>
+</tbody></table>
+<h2>Dépôt privé</h2>
+<p>Un dépôt privé reste accessible à des personnes et intégrations autorisées. Sa visibilité peut changer. Des copies locales peuvent exister. Il ne faut donc jamais y enregistrer un secret.</p>
+<h2>Commandes exclues</h2>
+<pre><code class="language-text">git reset --hard
+git clean -fd
+git push --force
+suppression de branche distante
+suppression de dépôt
+réécriture de l’historique
+</code></pre>
+<h2>Confusion fréquente</h2>
+<p>Ajouter un secret à <code>.gitignore</code> après l’avoir commité ne le retire pas de l’historique.</p>
+<h2>Contrôle humain</h2>
+<p>En cas de doute : arrêter, ne pas pousser, ne pas effacer l’historique et demander un diagnostic.</p>
+<h2>Question de compréhension</h2>
+<p>Pourquoi faut-il contrôler l’historique avant un premier push, et pas seulement l’état actuel du dossier ?</p>
+<h2>Transition</h2>
+<p>Appliquons maintenant toutes ces notions au même cas fil rouge.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-20">← Chapitre précédent</a><a href="#chapitre-22">Chapitre suivant →</a></footer></article><article id="chapitre-22" tabindex="-1" data-index="21"><p class="surtitre">LE GUIDE / 22</p><h2>22. Cas fil rouge du Module 06</h2><div class="texte"><h2>Objectif</h2>
+<p>Suivre un même changement à travers les quatre séances sans prétendre exécuter ce qui ne l’est pas.</p>
+<h2>Projet unique</h2>
+<pre><code class="language-text">COPIE-PEDAGOGIQUE-SEANCE-21-MODULE-05-BROUILLON
+</code></pre>
+<p>Cette copie contient la PWA fonctionnelle issue du Module 05 et les livrables des séances 21 et 22.</p>
+<h2>Besoin</h2>
+<p>Clarifier une section du <code>README.md</code> afin qu’un candidat comprenne le lancement local et les limites de la PWA.</p>
+<h2>Progression</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Travail</th>
+<th>Statut dans le fil rouge</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>21</td>
+<td>Racine, arborescence, nommage, risques</td>
+<td>DÉJÀ RÉALISÉ selon preuve 21</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Modification locale limitée, test, diff, commit local</td>
+<td>DÉJÀ RÉALISÉ ou à confirmer par preuve 22</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Positionner le changement dans le cycle Git/GitHub</td>
+<td>À COMPRENDRE</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Appliquer le workflow validé avec branche et preuves</td>
+<td>À PRÉPARER</td>
+</tr>
+<tr>
+<td>24 — distant</td>
+<td>Push, PR, review, merge, release ou publication</td>
+<td>RÉSERVÉ À S24 ET À L’AUTORISATION</td>
+</tr>
+</tbody></table>
+<h2>Chemin théorique des objets</h2>
+<pre><code class="language-text">besoin
+→ issue ou fiche de tâche
+→ branche
+→ modification README
+→ test
+→ sélection
+→ commit
+→ push autorisé
+→ Pull Request
+→ review
+→ merge validé
+→ documentation
+→ release éventuelle
+→ publication éventuelle autorisée
+</code></pre>
+<h2>Matrice entrée-action-sortie-contrôle-preuve</h2>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Entrée</th>
+<th>Action</th>
+<th>Sortie</th>
+<th>Contrôle</th>
+<th>Preuve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Idée</td>
+<td>Difficulté de lancement</td>
+<td>Reformuler</td>
+<td>Besoin clair</td>
+<td>Public et critère</td>
+<td>Note de cadrage</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>Besoin clair</td>
+<td>Délimiter</td>
+<td>Tâche</td>
+<td>Fichiers protégés</td>
+<td>Issue/fichier simulé</td>
+</tr>
+<tr>
+<td>Branche</td>
+<td>Tâche validée</td>
+<td>Isoler</td>
+<td>Ligne de travail</td>
+<td>Point de départ</td>
+<td>Nom de branche</td>
+</tr>
+<tr>
+<td>Produire</td>
+<td>README autorisé</td>
+<td>Clarifier</td>
+<td>Texte modifié</td>
+<td>Test et diff</td>
+<td>Résultats observés</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Index relu</td>
+<td>Enregistrer</td>
+<td>Commit local</td>
+<td>Fichiers et message</td>
+<td>Identifiant</td>
+</tr>
+<tr>
+<td>Push/PR</td>
+<td>Commit contrôlé</td>
+<td>Partager/proposer</td>
+<td>Branche distante et PR</td>
+<td>Autorisation</td>
+<td>État distant</td>
+</tr>
+<tr>
+<td>Review/merge</td>
+<td>PR complète</td>
+<td>Examiner/intégrer</td>
+<td>Décision et historique</td>
+<td>Critères</td>
+<td>Review/merge</td>
+</tr>
+<tr>
+<td>Release/doc</td>
+<td>État intégré</td>
+<td>Documenter/versionner</td>
+<td>Version compréhensible</td>
+<td>Validation</td>
+<td>Notes et statut</td>
+</tr>
+</tbody></table>
+<h2>Confusion fréquente</h2>
+<p>La présence d’une étape dans ce tableau ne prouve pas son exécution. La preuve 23 doit marquer les actions distantes <code>NON EXÉCUTÉES</code>.</p>
+<h2>Question de compréhension</h2>
+<p>Quelles étapes du cas fil rouge peuvent être préparées pendant la séance 23 sans modifier le dépôt ?</p>
+<h2>Transition</h2>
+<p>Les activités suivantes vérifient cette compréhension sans action distante.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-21">← Chapitre précédent</a><a href="#chapitre-23">Chapitre suivant →</a></footer></article><article id="chapitre-23" tabindex="-1" data-index="22"><p class="surtitre">LE GUIDE / 23</p><h2>23. Activités de compréhension</h2><div class="texte"><h2>Activité 1 — Reconstituer le cycle</h2>
+<p>Découper ou recopier les huit étapes dans le désordre. Les remettre en ordre. Pour chaque transition, écrire une phrase commençant par « Nous pouvons passer à l’étape suivante lorsque… ».</p>
+<p><strong>Trace attendue :</strong> cycle ordonné et huit justifications.</p>
+<h2>Activité 2 — Qui fait quoi ?</h2>
+<p>Classer les actions suivantes : lire un fichier, proposer un plan, sélectionner un changement, héberger une PR, autoriser un push, attribuer <code>VALIDÉ</code>, conserver une preuve.</p>
+<table>
+<thead>
+<tr>
+<th>PROJET</th>
+<th>VS CODE / CODEX</th>
+<th>GIT</th>
+<th>GITHUB</th>
+<th>HUMAIN</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Trace attendue :</strong> tableau complété avec les actions qui nécessitent plusieurs acteurs.</p>
+<h2>Activité 3 — Lire une situation</h2>
+<blockquote>
+<p>Le candidat a modifié <code>README.md</code>, exécuté le test prévu, relu le diff et créé un commit. Aucun remote n’est configuré et aucune connexion n’a été utilisée.</p>
+</blockquote>
+<p>Répondre :</p>
+<ol>
+<li>Qu’est-ce qui existe réellement ?</li>
+<li>Où se trouve le commit ?</li>
+<li>Qu’est-ce qui n’existe pas encore ?</li>
+<li>Le projet est-il publié ?</li>
+<li>Quelle preuve peut être produite ?</li>
+</ol>
+<h2>Activité 4 — Détecter les confusions</h2>
+<p>Corriger ces phrases :</p>
+<ol>
+<li>« J’ai commité donc mon projet est sur GitHub. »</li>
+<li>« J’ai poussé donc mon site est publié. »</li>
+<li>« La Pull Request est ouverte donc elle est fusionnée. »</li>
+<li>« Le dépôt est privé donc je peux y placer un mot de passe. »</li>
+<li>« Codex a testé donc le résultat est validé. »</li>
+</ol>
+<h2>Activité 5 — Préparer le workflow de la séance 24</h2>
+<pre><code class="language-text">Besoin :
+Résultat attendu :
+Fichier autorisé :
+Fichiers protégés :
+Branche prévue :
+Test prévu :
+Message de commit envisagé :
+Action GitHub envisagée :
+Autorisation nécessaire :
+Preuve attendue :
+</code></pre>
+<h2>Contrôle humain</h2>
+<p>Les activités produisent une trace écrite, mais aucun <code>push</code>, aucune PR réelle et aucune publication.</p>
+<h2>Question de synthèse</h2>
+<p>Pouvez-vous expliquer le cycle en trois minutes sans lire le guide ?</p>
+<h2>Transition</h2>
+<p>La dernière activité devient la fiche d’entrée de la séance pratique.</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-22">← Chapitre précédent</a><a href="#chapitre-24">Chapitre suivant →</a></footer></article><article id="chapitre-24" tabindex="-1" data-index="23"><p class="surtitre">LE GUIDE / 24</p><h2>24. Préparer la séance 24</h2><div class="texte"><h2>Objectif</h2>
+<p>Arriver à l’atelier avec un scénario sûr, court et vérifiable.</p>
+<h2>Conditions d’entrée</h2>
+<pre><code class="language-text">[ ] copie de travail disponible
+[ ] racine confirmée
+[ ] projet sans secret
+[ ] modification courte choisie
+[ ] fichier autorisé nommé
+[ ] fichiers protégés listés
+[ ] test réaliste défini
+[ ] workflow préparé
+[ ] autorisation explicite prévue pour toute action distante
+[ ] méthode de preuve préparée
+</code></pre>
+<h2>Fiche d’entrée</h2>
+<pre><code class="language-text">Nom du candidat :
+Projet : copie pédagogique PWA Module 05
+Racine :
+
+Besoin :
+Résultat attendu :
+Critère de réussite :
+
+Fichier autorisé :
+Fichiers protégés :
+Données à exclure :
+
+Issue réelle ou simulée :
+Branche prévue :
+Test prévu :
+Message de commit envisagé :
+
+Remote existant : oui / non / à vérifier
+Action distante envisagée :
+Autorisation accordée : oui / non / à demander
+
+Preuves prévues :
+Point d’arrêt :
+</code></pre>
+<h2>Cycle pratique annoncé</h2>
+<pre><code class="language-text">CADRER
+→ OUVRIR UNE ISSUE OU LA SIMULER
+→ CRÉER UNE BRANCHE
+→ MODIFIER
+→ TESTER
+→ CONTRÔLER
+→ COMMITER
+→ POUSSER SI AUTORISÉ
+→ OUVRIR UNE PR RÉELLE OU SIMULÉE
+→ RELIRE
+→ FUSIONNER SI VALIDÉ
+→ DOCUMENTER
+→ PROUVER
+</code></pre>
+<h2>Annexe — RÉSERVÉ À LA SÉANCE 24</h2>
+<p>Les actions suivantes ne sont réalisées qu’avec le formateur et une autorisation explicite :</p>
+<ul>
+<li>vérifier ou ajouter un remote ;</li>
+<li>pousser une branche ;</li>
+<li>ouvrir une Pull Request réelle ;</li>
+<li>effectuer une review sur GitHub ;</li>
+<li>fusionner ;</li>
+<li>créer une release ;</li>
+<li>activer ou mettre à jour une publication.</li>
+</ul>
+<p>Si la connexion ou les droits manquent, les objets GitHub peuvent être simulés dans des fichiers Markdown. Le candidat doit alors écrire <code>SIMULÉ</code> ou <code>NON EXÉCUTÉ</code>.</p>
+<h2>Question de compréhension</h2>
+<p>Quelle est la première action à arrêter si le dépôt distant ou sa visibilité ne sont pas certains ?</p>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-23">← Chapitre précédent</a><a href="#chapitre-25">Chapitre suivant →</a></footer></article><article id="chapitre-25" tabindex="-1" data-index="24"><p class="surtitre">LE GUIDE / 25</p><h2>25. Mémento d’une page</h2><div class="texte"><h2>Le workflow en huit étapes</h2>
+<pre><code class="language-text">1. IDÉE CLAIRE
+   Besoin + public + résultat + critère.
+
+2. CADRAGE ET ISSUE
+   Contexte + périmètre + exclusions + preuves.
+
+3. BRANCHE
+   Une ligne de travail pour un objectif cohérent.
+
+4. PRODUIRE ET TESTER
+   Modifier peu, observer le résultat, relire le diff.
+
+5. COMMIT
+   Sélectionner puis enregistrer une étape locale claire.
+
+6. PUSH ET PULL REQUEST
+   Transmettre si autorisé, puis proposer l’intégration.
+
+7. REVIEW ET MERGE
+   Examiner, corriger et intégrer après décision.
+
+8. RELEASE ET DOCUMENTATION
+   Expliquer la version et diffuser seulement si autorisé.
+</code></pre>
+<h2>Les distinctions à retenir</h2>
+<pre><code class="language-text">Git ≠ GitHub
+commit ≠ push
+push ≠ publication
+Pull Request ≠ merge
+GitHub ≠ GitHub Pages
+PRÊT POUR VALIDATION ≠ VALIDÉ
+</code></pre>
+<h2>Les six questions avant d’agir</h2>
+<ol>
+<li>Suis-je dans la bonne racine ?</li>
+<li>Quel besoin précis dois-je traiter ?</li>
+<li>Quels fichiers sont autorisés et protégés ?</li>
+<li>Quel test donnera un résultat observable ?</li>
+<li>Quelle action exige une autorisation ?</li>
+<li>Quelle preuve conserverai-je ?</li>
+</ol>
+<h2>Règle LN-IA</h2>
+<pre><code class="language-text">L’IA propose.
+Le candidat comprend et agit.
+Git trace.
+GitHub organise la collaboration.
+L’humain contrôle et décide.
+La preuve démontre l’apprentissage.
+</code></pre>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-24">← Chapitre précédent</a><a href="#chapitre-26">Chapitre suivant →</a></footer></article><article id="chapitre-26" tabindex="-1" data-index="25"><p class="surtitre">LE GUIDE / 26</p><h2>26. Glossaire</h2><div class="texte"><table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition simple</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Arbre ou dossier de travail</td>
+<td>Fichiers actuels visibles dans le projet</td>
+</tr>
+<tr>
+<td>Branche</td>
+<td>Nom désignant une ligne de travail Git</td>
+</tr>
+<tr>
+<td>Branche distante</td>
+<td>Référence d’une branche connue sur un dépôt distant</td>
+</tr>
+<tr>
+<td>Clone</td>
+<td>Copie locale créée à partir d’un dépôt distant avec son historique</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td>Assistant pouvant lire, proposer, modifier et contrôler dans les permissions accordées</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Enregistrement local identifié construit depuis l’index</td>
+</tr>
+<tr>
+<td>Critère d’acceptation</td>
+<td>Condition vérifiable permettant d’évaluer le résultat</td>
+</tr>
+<tr>
+<td>Diff</td>
+<td>Comparaison montrant les changements</td>
+</tr>
+<tr>
+<td>Dépôt, repository</td>
+<td>Projet suivi par Git avec son historique</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Système de gestion de versions distribué</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Plateforme d’hébergement Git et de collaboration</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>Service de publication de sites statiques depuis une source GitHub configurée</td>
+</tr>
+<tr>
+<td>Historique local</td>
+<td>Ensemble des commits présents sur l’ordinateur</td>
+</tr>
+<tr>
+<td>Index, staging area</td>
+<td>Sélection préparée pour le prochain commit</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>Élément de suivi décrivant un besoin, une tâche ou un problème</td>
+</tr>
+<tr>
+<td>Merge, fusion</td>
+<td>Intégration d’une ligne d’historique dans une autre</td>
+</tr>
+<tr>
+<td>Preuve</td>
+<td>Trace reliant une action réelle à un résultat contrôlé</td>
+</tr>
+<tr>
+<td>Pull</td>
+<td>Récupération suivie d’une intégration selon la configuration</td>
+</tr>
+<tr>
+<td>Pull Request, PR</td>
+<td>Proposition d’intégration accompagnée d’une comparaison et d’une discussion</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>Transfert de commits locaux vers un dépôt distant</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>Version nommée et présentée comme diffusable selon une décision</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>Nom local associé à l’adresse d’un dépôt distant</td>
+</tr>
+<tr>
+<td>Review, revue</td>
+<td>Examen d’un changement avant décision</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>Nom stable attaché à un point de l’historique Git</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Comparaison entre un résultat attendu et un résultat observé</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>Méthode reliant étapes, rôles, contrôles, décisions et preuves</td>
+</tr>
+</tbody></table>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-25">← Chapitre précédent</a><a href="#chapitre-27">Chapitre suivant →</a></footer></article><article id="chapitre-27" tabindex="-1" data-index="26"><p class="surtitre">LE GUIDE / 27</p><h2>27. Autoévaluation</h2><div class="texte"><p>Pour chaque affirmation, choisir : <code>NON</code>, <code>AVEC AIDE</code>, <code>OUI</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Je peux…</th>
+<th align="center">Non</th>
+<th align="center">Avec aide</th>
+<th align="center">Oui</th>
+<th>Preuve ou remarque</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>définir un workflow</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>expliquer pourquoi il réduit les erreurs</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>distinguer Git de GitHub</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>distinguer travail, index et historique</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>expliquer une issue</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>expliquer une branche</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>distinguer commit et push</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>distinguer PR et merge</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>distinguer GitHub et GitHub Pages</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>repérer trois risques de sécurité</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>identifier les décisions humaines</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>préparer le scénario de la séance 24</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>expliquer le cycle en trois minutes</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+<tr>
+<td>séparer prévu, exécuté, contrôlé et validé</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2>Interprétation</h2>
+<pre><code class="language-text">Majorité NON : À REPRENDRE
+Majorité AVEC AIDE : À AMÉLIORER
+Majorité OUI avec explication et trace : PRÊT POUR VALIDATION HUMAINE
+</code></pre>
+<p>Seul le pilote peut attribuer <code>VALIDÉ</code>.</p>
+<h2>Modèle de preuve 23</h2>
+<pre><code class="language-text">Nom du candidat :
+Projet choisi : copie pédagogique PWA Module 05
+Cycle reconstitué :
+Différence Git/GitHub expliquée :
+Différence commit/push expliquée :
+Rôle d’une branche :
+Rôle d’une Pull Request :
+Trois contrôles de sécurité :
+Décisions humaines repérées :
+Scénario préparé pour la séance 24 :
+Actions réellement exécutées :
+Actions non exécutées :
+Point encore incompris :
+
+Statut :
+[ ] À REPRENDRE
+[ ] À AMÉLIORER
+[ ] PRÊT POUR VALIDATION HUMAINE
+</code></pre>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-26">← Chapitre précédent</a><a href="#chapitre-28">Chapitre suivant →</a></footer></article><article id="chapitre-28" tabindex="-1" data-index="27"><p class="surtitre">LE GUIDE / 28</p><h2>28. Questions de compréhension</h2><div class="texte"><ol>
+<li>Qu’est-ce qu’un workflow et pourquoi ne se réduit-il pas à une liste de commandes ?</li>
+<li>Quelle différence fondamentale existe entre Git et GitHub ?</li>
+<li>Quels sont les trois espaces locaux principaux avant le dépôt distant ?</li>
+<li>Quelle différence existe entre un commit et un push ?</li>
+<li>Pourquoi une branche n’est-elle pas simplement une copie de dossier ?</li>
+<li>Quelle différence existe entre une Pull Request et un merge ?</li>
+<li>Pourquoi un push ne signifie-t-il pas nécessairement que le site est publié ?</li>
+<li>Quelles décisions restent obligatoirement humaines dans le workflow LN-IA ?</li>
+<li>Pourquoi un dépôt privé ne doit-il pas contenir de secret ?</li>
+<li>Que doit préparer le candidat pour la séance 24 sans l’exécuter pendant la séance 23 ?</li>
+</ol>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-27">← Chapitre précédent</a><a href="#chapitre-29">Chapitre suivant →</a></footer></article><article id="chapitre-29" tabindex="-1" data-index="28"><p class="surtitre">LE GUIDE / 29</p><h2>29. Corrigé formateur</h2><div class="texte"><ol>
+<li>Un workflow organise les étapes, rôles, entrées, sorties, contrôles, décisions et preuves. Les commandes ne sont que certains moyens d’action.</li>
+<li>Git versionne principalement le projet localement. GitHub héberge des dépôts distants et organise la collaboration.</li>
+<li>Le dossier de travail, l’index et l’historique ou dépôt local.</li>
+<li>Le commit enregistre localement une sélection cohérente. Le push transmet des commits vers un dépôt distant.</li>
+<li>Une branche est reliée à l’historique et facilite comparaison et intégration. Une copie ordinaire diverge sans traçabilité Git automatique.</li>
+<li>Une PR propose, montre et discute un changement. Le merge l’intègre effectivement dans la branche cible.</li>
+<li>GitHub Pages ou un autre mécanisme de déploiement doit être configuré et contrôlé séparément.</li>
+<li>Le besoin, le périmètre, les droits, l’autorisation distante, l’acceptation, le merge, la publication et le statut final.</li>
+<li>La visibilité peut changer, les accès peuvent s’élargir et les copies persistent. Un secret versionné peut rester dans l’historique.</li>
+<li>Une copie sûre, une racine, un besoin court, les fichiers autorisés et protégés, une branche, un test, un message de commit, les autorisations et les preuves.</li>
+</ol>
+<hr>
+</div><footer class="pagination"><a href="#chapitre-28">← Chapitre précédent</a><a href="#chapitre-30">Chapitre suivant →</a></footer></article><article id="chapitre-30" tabindex="-1" data-index="29"><p class="surtitre">LE GUIDE / 30</p><h2>30. Sources et statut documentaire</h2><div class="texte"><h2>Sources LN-IA réellement utilisées</h2>
+<ul>
+<li>pack documentaire de la séance 21 ;</li>
+<li>pack documentaire validé de la séance 22 ;</li>
+<li>Guide Git pratique LN-IA et son dépôt local validé ;</li>
+<li>pack documentaire existant de la séance 23, utilisé comme matériau à réorienter ;</li>
+<li>pack documentaire de la séance 24, utilisé pour définir la frontière pratique ;</li>
+<li>prompt maître validé de la séance 23 ;</li>
+<li>affiche « Le cycle fondamental du développement moderne » fournie par le pilote.</li>
+</ul>
+<h2>Références techniques officielles</h2>
+<ul>
+<li>Git — documentation : <a href="https://git-scm.com/docs">https://git-scm.com/docs</a></li>
+<li>Git — <code>git status</code> : <a href="https://git-scm.com/docs/git-status">https://git-scm.com/docs/git-status</a></li>
+<li>Git — <code>git diff</code> : <a href="https://git-scm.com/docs/git-diff">https://git-scm.com/docs/git-diff</a></li>
+<li>Git — <code>git add</code> : <a href="https://git-scm.com/docs/git-add">https://git-scm.com/docs/git-add</a></li>
+<li>Git — <code>git commit</code> : <a href="https://git-scm.com/docs/git-commit">https://git-scm.com/docs/git-commit</a></li>
+<li>GitHub Docs — GitHub Flow : <a href="https://docs.github.com/en/get-started/using-github/github-flow">https://docs.github.com/en/get-started/using-github/github-flow</a></li>
+<li>GitHub Docs — Pull Requests : <a href="https://docs.github.com/en/pull-requests">https://docs.github.com/en/pull-requests</a></li>
+<li>GitHub Docs — Releases : <a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases</a></li>
+<li>GitHub Docs — GitHub Pages : <a href="https://docs.github.com/en/pages">https://docs.github.com/en/pages</a></li>
+<li>Guide Git pratique LN-IA : <a href="https://elhisse-clprepas.github.io/guide-git-pratique/">https://elhisse-clprepas.github.io/guide-git-pratique/</a></li>
+</ul>
+<h2>Distinction des statuts</h2>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Action prévue</td>
+<td>Décrite mais non exécutée</td>
+</tr>
+<tr>
+<td>Action exécutée</td>
+<td>Commande ou manipulation réellement réalisée</td>
+</tr>
+<tr>
+<td>Action contrôlée</td>
+<td>Résultat observé et comparé à l’attendu</td>
+</tr>
+<tr>
+<td>PRÊT POUR VALIDATION HUMAINE</td>
+<td>Contrôles documentés, décision encore attendue</td>
+</tr>
+<tr>
+<td>VALIDÉ</td>
+<td>Décision explicite du pilote humain</td>
+</tr>
+</tbody></table>
+<h2>Points soumis à validation humaine</h2>
+<ol>
+<li>Fidélité pédagogique à la progression des séances 21 à 24.</li>
+<li>Usage exclusif de la copie pédagogique de la PWA comme cas fil rouge.</li>
+<li>Niveau de détail adapté aux candidats débutants.</li>
+<li>Place des issues et branches dans la séance 24.</li>
+<li>Conditions d’autorisation du push, de la PR, de la review et du merge.</li>
+<li>Conditions justifiant une release.</li>
+<li>Conditions séparées d’une publication GitHub Pages.</li>
+<li>Forme finale de la preuve 23.</li>
+<li>Conversion ultérieure en Word et en présentation.</li>
+<li>Attribution éventuelle du statut <code>VALIDÉ</code>.</li>
+</ol>
+<h2>Contrôle technique</h2>
+<pre><code class="language-text">[x] Git et GitHub sont distingués
+[x] dépôt local et dépôt distant sont distingués
+[x] commit et push sont distingués
+[x] push et publication sont distingués
+[x] Pull Request et merge sont distingués
+[x] GitHub et GitHub Pages sont distingués
+[x] branche locale et branche distante sont distinguées
+[x] documentation et release sont distinguées
+[x] contrôle humain et assistance IA sont distingués
+[x] séance 23 et séance 24 sont clairement séparées
+[x] aucune action non prouvée n’est présentée comme réalisée
+[x] aucune commande destructive n’est recommandée
+[x] aucun secret réel n’apparaît
+[x] chaque schéma possède une version textuelle
+[x] les termes anglais sont définis en français
+</code></pre>
+<h2>Contrôle éditorial</h2>
+<pre><code class="language-text">[x] titre exact
+[x] Module 06 et séance 23 visibles
+[x] progression S21 → S22 → S23 → S24 visible
+[x] niveaux de titres cohérents
+[x] paragraphes courts
+[x] tableaux lisibles
+[x] commandes séparées du texte
+[x] exemples reliés au même projet fil rouge
+[x] statut À VALIDER visible
+[x] sources listées
+[x] éléments à confirmer signalés
+</code></pre>
+<hr>
+<pre><code class="language-text">GUIDE WORKFLOWS PRATIQUE — SÉANCE 23
+PRÊT POUR VALIDATION HUMAINE
+</code></pre>
+</div><footer class="pagination"><a href="#chapitre-29">← Chapitre précédent</a><a href="../../index.html#accueil">Revenir à l’atelier →</a></footer></article>
+<p id="vide" hidden>Aucun chapitre ne correspond. Essayez un autre mot.</p></main></div>
+<footer class="pied">Collection LAB-NUMÉRIQUE-IA · Module 06 · Lecture numérique S23<br><a href="#">Retour à la couverture ↑</a></footer><script src="lecture.js"></script></body></html>

@@ -1,0 +1,600 @@
+[
+  {
+    "titre": "Approfondir Git et GitHub",
+    "phase": "Séance 23 · Module 06",
+    "temps": "00–03 min",
+    "intro": "Vendredi 11 décembre 2026 · 19 h 00 · Heure de Marrakech",
+    "affiche": "seance-23",
+    "points": [
+      [
+        "Challenge 100 Jours · Automne 2026",
+        "90 min de socle + 30 min d’approfondissement"
+      ],
+      [
+        "Prof. Abderrahman EL HISSE",
+        "LAB-NUMÉRIQUE-IA · LN-IA"
+      ]
+    ],
+    "action": "Comprendre le cycle et expliquer un commit vérifiable.",
+    "notes": [
+      "Accueillir les candidats. Présenter le fil rouge documentaire et la copie fictive de démonstration.",
+      "Annoncer la limite du socle local. Les étapes GitHub seront expliquées à partir du même exemple."
+    ],
+    "source": "seance-23.md · Cadrage d’automne"
+  },
+  {
+    "titre": "Relier les quatre séances du module",
+    "phase": "Ouverture",
+    "temps": "03–07 min",
+    "intro": "Chaque séance apporte une pièce au même projet",
+    "affiche": "module-06",
+    "points": [
+      [
+        "S21 · Organiser",
+        "Racine, arborescence et preuve initiale."
+      ],
+      [
+        "S22 · Agir en local",
+        "README relu, test et commit local autorisé."
+      ],
+      [
+        "S23 · Comprendre le cycle",
+        "Travail, index, commit et préparation du partage."
+      ],
+      [
+        "S24 · Appliquer",
+        "Workflow appliqué, documenté et prouvé."
+      ]
+    ],
+    "action": "Retrouvez la preuve qui relie votre S22 à la S23.",
+    "notes": [
+      "Demander de montrer une preuve S22 ou d’expliquer ce qui reste à retrouver.",
+      "Présenter S24 comme la mise en pratique du scénario préparé."
+    ],
+    "source": "Guide des workflows pratiques · §4 et §5"
+  },
+  {
+    "titre": "Reprendre le résultat de S22",
+    "phase": "Ouverture",
+    "temps": "07–10 min",
+    "intro": "Dans le cas fil rouge, la copie du Module 05 existe déjà",
+    "affiche": "seance-22",
+    "points": [
+      [
+        "Repérer",
+        "Retrouver l’arborescence et la preuve de S21."
+      ],
+      [
+        "Observer",
+        "Retrouver le dépôt, son README et la preuve de S22."
+      ],
+      [
+        "Préparer",
+        "Identifier une amélioration documentaire vérifiable."
+      ]
+    ],
+    "action": "Retrouvez la racine de la copie et un résultat déjà observé.",
+    "notes": [
+      "Vérifier que chacun sait distinguer le site de formation de sa propre copie de projet.",
+      "Présenter le cas fictif si les traces S21 ou S22 ne sont pas disponibles."
+    ],
+    "source": "Guide des workflows pratiques · §5 et §22"
+  },
+  {
+    "titre": "Situer les cinq espaces du projet",
+    "phase": "Modèle mental",
+    "temps": "10–15 min",
+    "intro": "Chaque action fait évoluer un état précis",
+    "points": [
+      [
+        "Travail",
+        "Fichiers actuels sur le disque."
+      ],
+      [
+        "Index",
+        "Contenu préparé pour le prochain commit."
+      ],
+      [
+        "Historique local",
+        "États enregistrés par des commits."
+      ],
+      [
+        "GitHub",
+        "Dépôt distant et collaboration."
+      ],
+      [
+        "GitHub Pages",
+        "Site statique déployé depuis une source configurée."
+      ]
+    ],
+    "action": "Montrez où se trouve un README indexé puis committé.",
+    "notes": [
+      "Faire distinguer l’enregistrement par l’éditeur, la préparation Git, le commit, le push et le déploiement.",
+      "Le PDF de référence présente les cinq espaces au §4."
+    ],
+    "source": "Guide Git de référence · §4 ; GitHub Docs · Pages"
+  },
+  {
+    "titre": "Préparer une copie de travail sûre",
+    "phase": "Pré-vol",
+    "temps": "15–21 min",
+    "intro": "Confirmez le dossier, le fichier autorisé et les données à protéger",
+    "points": [
+      [
+        "Périmètre",
+        "Copie pédagogique et racine du dépôt vérifiées."
+      ],
+      [
+        "Contenu",
+        "Fichiers sensibles et exports réels laissés dans leur périmètre."
+      ],
+      [
+        "Identité",
+        "Vérifier le nom et l’adresse de commit autorisés."
+      ]
+    ],
+    "action": "Écrivez la liste des fichiers autorisés avant de sélectionner.",
+    "notes": [
+      "Faire donner le nom relatif d’un fichier sensible sans afficher sa valeur.",
+      "Rappeler qu’une configuration locale suffit au cas fictif."
+    ],
+    "source": "seance-23.md · Pré-vol sécurité"
+  },
+  {
+    "titre": "Comprendre les exclusions",
+    "phase": "Pré-vol",
+    "temps": "21–26 min",
+    "intro": "Le fichier .gitignore décrit des chemins non suivis à ignorer",
+    "points": [
+      [
+        "Exclure",
+        "Exemples de la copie fictive · .env, *.key, node_modules/."
+      ],
+      [
+        "Contrôler",
+        "git check-ignore -v -- .env"
+      ],
+      [
+        "Fichier déjà suivi",
+        "Relire son statut et l’historique avant toute décision."
+      ]
+    ],
+    "action": "Contrôlez la règle et notez le fichier qui l’applique.",
+    "notes": [
+      "Montrer le motif affiché par git check-ignore dans le journal.",
+      "Expliquer que l’exclusion ne retire pas un fichier déjà suivi et ne purge pas l’historique."
+    ],
+    "source": "Guide Git de référence · §7 ; documentation gitignore"
+  },
+  {
+    "titre": "Poser les critères du changement",
+    "phase": "Pré-vol",
+    "temps": "26–30 min",
+    "intro": "Une sélection sûre commence par un résultat précis",
+    "points": [
+      [
+        "Besoin",
+        "Le lecteur ne sait pas quel fichier ouvrir."
+      ],
+      [
+        "Périmètre",
+        "Une section de README.md à clarifier."
+      ],
+      [
+        "Attendu",
+        "Le README explique le lancement et ses liens locaux existent."
+      ]
+    ],
+    "action": "Énoncez un attendu que quelqu’un d’autre peut contrôler.",
+    "notes": [
+      "Faire reformuler la demande adressée à l’IA.",
+      "Réserver le contrôle visuel à une ouverture effective du mini-site. Un test de liens n’établit pas le rendu."
+    ],
+    "source": "Guide des workflows pratiques · §11 et §22"
+  },
+  {
+    "titre": "Retrouver le dépôt de S22",
+    "phase": "Reprise du dépôt",
+    "temps": "30–35 min",
+    "intro": "Exécutez les lectures depuis la copie ouverte dans VS Code",
+    "points": [
+      [
+        "Version",
+        "git --version"
+      ],
+      [
+        "Racine",
+        "git rev-parse --show-toplevel"
+      ],
+      [
+        "État et historique",
+        "git status --short --branch et git log --oneline -n 5"
+      ]
+    ],
+    "action": "Vérifiez le chemin avant toute intervention.",
+    "notes": [
+      "Demander de comparer la racine du terminal au dossier affiché dans l’explorateur.",
+      "Un dépôt parent ou inattendu impose de revoir le périmètre. L’exercice réutilise le dépôt trouvé."
+    ],
+    "source": "seance-23.md · Reprendre le dépôt de S22"
+  },
+  {
+    "titre": "Lire les deux colonnes de git status",
+    "phase": "Reprise du dépôt",
+    "temps": "35–40 min",
+    "intro": "La première colonne décrit l’index. Le point médian représente un espace",
+    "points": [
+      [
+        "·M",
+        "Modification dans le dossier de travail."
+      ],
+      [
+        "M·",
+        "Modification préparée dans l’index."
+      ],
+      [
+        "MM",
+        "Version indexée et modification supplémentaire sur le disque."
+      ],
+      [
+        "??",
+        "Fichier non suivi."
+      ]
+    ],
+    "action": "En cas de MM, expliquez quelle version serait enregistrée.",
+    "notes": [
+      "Montrer que les espaces dans la sortie sont significatifs.",
+      "Demander pourquoi une nouvelle édition après git add doit être testée et relue si elle doit rejoindre le commit."
+    ],
+    "source": "Guide Git de référence · §4.1"
+  },
+  {
+    "titre": "Comparer ce qui change et ce qui part",
+    "phase": "Reprise du dépôt",
+    "temps": "40–45 min",
+    "intro": "Les deux commandes répondent à deux questions différentes",
+    "points": [
+      [
+        "git diff",
+        "Compare le dossier de travail à l’index."
+      ],
+      [
+        "git diff --cached",
+        "Compare l’index au dernier commit par défaut."
+      ],
+      [
+        "git diff --cached --name-only",
+        "Affiche les chemins préparés. Relisez aussi le contenu entier."
+      ]
+    ],
+    "action": "Montrez l’index complet avant de prendre une décision.",
+    "notes": [
+      "Faire lire les lignes ajoutées et retirées dans la démonstration.",
+      "Insister sur le diff indexé global, y compris si un fichier a été ajouté avant l’atelier."
+    ],
+    "source": "Documentation git diff · Description"
+  },
+  {
+    "titre": "Suivre le cycle fondamental",
+    "phase": "Workflow",
+    "temps": "45–51 min",
+    "intro": "Le cycle relie le besoin, les contrôles, la décision et la preuve",
+    "type": "cycle",
+    "points": [
+      [
+        "1–5 · Travail local",
+        "Idée → cadrage → branche → produire et tester → commit."
+      ],
+      [
+        "6–8 · Collaboration",
+        "Push et PR → revue et fusion → documentation et release éventuelle."
+      ],
+      [
+        "Décisions",
+        "Test conforme, index relu, autorisation distante et revue approuvée."
+      ]
+    ],
+    "action": "Identifiez les retours après un test ou une revue à reprendre.",
+    "notes": [
+      "Parcourir l’organigramme. La fiche de tâche peut être locale. Une issue est utile selon le contexte.",
+      "Placer le point d’arrêt de la démonstration au commit local. GitHub Pages fait l’objet d’une décision distincte."
+    ],
+    "source": "Guide des workflows pratiques · §10 à §19"
+  },
+  {
+    "titre": "Appliquer l’algorithme de contrôle",
+    "phase": "Workflow",
+    "temps": "51–56 min",
+    "intro": "Chaque étape produit un résultat observable",
+    "type": "algo",
+    "points": [
+      [
+        "Avant l’édition",
+        "Vérifier la racine, l’autorisation et l’index initial."
+      ],
+      [
+        "Avant le commit",
+        "Tester, sélectionner le chemin prévu, relire tout l’index."
+      ],
+      [
+        "Si un contrôle échoue",
+        "Revenir au changement concerné et refaire le contrôle."
+      ],
+      [
+        "Après le commit",
+        "Lire les fichiers, l’identifiant et le statut. Consigner la preuve."
+      ]
+    ],
+    "action": "Renvoyez un index inattendu à l’étape de contrôle.",
+    "notes": [
+      "Faire repérer les conditions d’arrêt dans le pseudo-code.",
+      "Expliquer pourquoi la décision distante se prend après la preuve locale."
+    ],
+    "source": "Guide des workflows pratiques · §20 à §22"
+  },
+  {
+    "titre": "Isoler l’exemple dans une branche locale",
+    "phase": "Démonstration",
+    "temps": "56–60 min",
+    "intro": "Cas fictif du Module 05 · améliorer la section Lancement du README",
+    "points": [
+      [
+        "Fiche de tâche",
+        "Décrire comment ouvrir index.html et reconnaître le site."
+      ],
+      [
+        "Branche",
+        "docs/lancement-readme"
+      ],
+      [
+        "Fichiers protégés",
+        "index.html et assets/theme.css restent des cibles de lecture."
+      ]
+    ],
+    "action": "Repérez le point de départ de la branche dans le journal.",
+    "notes": [
+      "Montrer le commit initial fictif puis git switch -c.",
+      "Dans son projet réel, le candidat reprend sa branche ou suit le périmètre décidé avec le pilote."
+    ],
+    "source": "Guide des workflows pratiques · §12, §13 et §22"
+  },
+  {
+    "titre": "Tester les deux liens du README",
+    "phase": "Démonstration",
+    "temps": "60–66 min",
+    "intro": "Le test attendu peut être vérifié dans le dépôt local",
+    "points": [
+      [
+        "Lancement",
+        "Le lien relatif mène à index.html."
+      ],
+      [
+        "Contrôle",
+        "Le lien vers assets/theme.css cible un fichier présent."
+      ],
+      [
+        "Périmètre",
+        "Le statut et le diff montrent la modification de README.md."
+      ]
+    ],
+    "action": "Comparez attendu et observé dans le journal d’exécution.",
+    "notes": [
+      "Afficher les deux versions du README et les deux contrôles de fichiers réussis.",
+      "Faire ouvrir la page dans le navigateur si l’on souhaite ajouter un contrôle visuel distinct."
+    ],
+    "source": "Démonstration Git LN-IA · Journal d’exécution"
+  },
+  {
+    "titre": "Sélectionner README.md puis relire tout l’index",
+    "phase": "Démonstration",
+    "temps": "66–74 min",
+    "intro": "Le chemin ciblé limite la sélection et la revue couvre l’ensemble",
+    "points": [
+      [
+        "Indexer",
+        "git add -- README.md"
+      ],
+      [
+        "Lister",
+        "git diff --cached --name-only"
+      ],
+      [
+        "Relire",
+        "git diff --cached"
+      ],
+      [
+        "Vérifier",
+        "git diff --cached --check"
+      ]
+    ],
+    "action": "Expliquez pourquoi le seul ajout ciblé ne suffit pas à contrôler l’index.",
+    "notes": [
+      "Comparer l’état avant et après indexation. Vérifier que README.md est le seul chemin préparé.",
+      "Exercice oral : un autre fichier était déjà indexé. Demander l’observation et la décision avant toute correction."
+    ],
+    "source": "seance-23.md · Sélection ; documentation git diff"
+  },
+  {
+    "titre": "Enregistrer un commit compréhensible",
+    "phase": "Démonstration",
+    "temps": "74–80 min",
+    "intro": "Le message décrit l’action que le diff permet de vérifier",
+    "points": [
+      [
+        "Message",
+        "Clarifier le lancement local du mini-site"
+      ],
+      [
+        "Contrôle",
+        "git show --stat --oneline HEAD"
+      ],
+      [
+        "Historique",
+        "git log --oneline --decorate -n 3"
+      ]
+    ],
+    "action": "Retrouvez l’identifiant, le message et le fichier inclus.",
+    "notes": [
+      "Ouvrir le journal réellement produit par le script dans une copie isolée.",
+      "Indiquer que l’identifiant du commit varie d’une exécution à l’autre."
+    ],
+    "source": "Démonstration Git LN-IA · Journal d’exécution"
+  },
+  {
+    "titre": "Constituer une preuve à partir des résultats",
+    "phase": "Contrôle et preuve",
+    "temps": "80–85 min",
+    "intro": "Une preuve relie le contexte de travail à des observations",
+    "points": [
+      [
+        "Situation",
+        "Racine, branche, version Git et périmètre."
+      ],
+      [
+        "Résultats",
+        "Commandes, attendu, observé, statut et identifiant du commit."
+      ],
+      [
+        "Décision",
+        "Statut distant réel et rôle du pilote."
+      ]
+    ],
+    "action": "Consignez les limites et les actions réellement menées.",
+    "notes": [
+      "Dire clairement si le candidat a observé la démonstration, réalisé un essai ou préparé un scénario.",
+      "Les actions distantes de la démonstration ont le statut NON EXÉCUTÉ."
+    ],
+    "source": "Pack documentaire S23 · Modèle de preuve"
+  },
+  {
+    "titre": "Préparer une amélioration pour S24",
+    "phase": "Synthèse",
+    "temps": "85–90 min",
+    "intro": "Reprenez un changement court dans votre copie de travail",
+    "points": [
+      [
+        "Cadrer",
+        "Besoin, fichiers autorisés et critère de réussite."
+      ],
+      [
+        "Prouver",
+        "Test prévu, revue de l’index et preuve attendue."
+      ],
+      [
+        "Présenter",
+        "Expliquer le déroulé à un binôme en trois minutes."
+      ]
+    ],
+    "action": "Proposez une amélioration et son contrôle avant la prochaine séance.",
+    "notes": [
+      "Arrêter le socle à 90 minutes si nécessaire. Les questions du quiz peuvent être reprises pendant la suite.",
+      "Rappeler les chemins 06-workflows et 07-portfolio."
+    ],
+    "source": "Guide des workflows pratiques · §24"
+  },
+  {
+    "titre": "Contrôler le périmètre du partage",
+    "phase": "Approfondissement",
+    "temps": "90–95 min",
+    "intro": "Le dépôt distant prépare une collaboration soumise à décision",
+    "points": [
+      [
+        "Vérifier",
+        "Dépôt, visibilité, accès, adresse et branche réelle."
+      ],
+      [
+        "Relire",
+        "Sélection, historique et données de l’auteur du commit."
+      ],
+      [
+        "Décider",
+        "Autorisation de partage liée à ces éléments."
+      ]
+    ],
+    "action": "Formulez la décision requise pour ce scénario.",
+    "notes": [
+      "Présenter le dépôt privé comme hypothèse de travail après autorisation.",
+      "Conserver les identifiants et les valeurs secrètes hors des preuves."
+    ],
+    "source": "seance-23.md · GitHub contrôlé"
+  },
+  {
+    "titre": "Expliquer une Pull Request et sa revue",
+    "phase": "Approfondissement",
+    "temps": "95–105 min",
+    "intro": "La branche proposée est examinée avant une éventuelle fusion",
+    "points": [
+      [
+        "Push",
+        "Envoi de commits vers le dépôt distant choisi."
+      ],
+      [
+        "Pull Request",
+        "Proposition d’intégration avec diff et tests."
+      ],
+      [
+        "Review et merge",
+        "Avis de revue puis intégration quand les conditions sont remplies."
+      ]
+    ],
+    "action": "Rédigez le résumé d’une PR fictive et une question de revue.",
+    "notes": [
+      "Faire jouer le rôle du relecteur à un binôme. Demander le test et les fichiers réellement touchés.",
+      "Si la revue demande une correction, reprendre des étapes locales puis actualiser la proposition si autorisé."
+    ],
+    "source": "GitHub Docs · GitHub flow ; guide des workflows · §16–17"
+  },
+  {
+    "titre": "Situer la release et la publication",
+    "phase": "Approfondissement",
+    "temps": "105–112 min",
+    "intro": "Documenter le résultat aide le prochain utilisateur",
+    "points": [
+      [
+        "Documentation",
+        "README à jour et limites du changement."
+      ],
+      [
+        "Release",
+        "Version présentée avec un tag et des notes lorsque cela est utile."
+      ],
+      [
+        "GitHub Pages",
+        "Publication d’un site statique selon une configuration et une décision séparées."
+      ]
+    ],
+    "action": "Décrivez la preuve propre à chaque action.",
+    "notes": [
+      "Expliquer ce qui peut être documenté même lorsque le travail s’arrête localement.",
+      "Renvoi au guide PDF §10 et §12 pour un futur atelier Pages autorisé."
+    ],
+    "source": "GitHub Docs · Releases et Pages ; guide Git · §10 et §12"
+  },
+  {
+    "titre": "Documenter, contrôler et prouver",
+    "phase": "Relais S24",
+    "temps": "112–120 min",
+    "intro": "Séance 24 · lundi 14 décembre 2026",
+    "affiche": "seance-24",
+    "points": [
+      [
+        "Apporter",
+        "Copie, traces S21–S23 et scénario court."
+      ],
+      [
+        "Contrôler",
+        "Préparer l’attendu, le chemin autorisé et le retour prévu."
+      ],
+      [
+        "Présenter",
+        "Workflow et preuves à examiner avec le pilote."
+      ]
+    ],
+    "action": "Sauvegardez le carnet et exportez la preuve 23 après relecture.",
+    "notes": [
+      "Faire relire un exemple de preuve et corriger une déclaration non étayée.",
+      "Le quiz est un repère. Le pilote attribue la décision pédagogique."
+    ],
+    "source": "Guide des workflows pratiques · §24 et §27"
+  }
+]
